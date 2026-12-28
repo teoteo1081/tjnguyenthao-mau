@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bitfix Corner: try one quick check before you pay for a repair</title>
+<style>/* Phần nền chung của 20 trang: chỉ luật dễ đọc, dễ bấm. Kiểu dáng nằm riêng trong từng trang. */
+@font-face{font-family:BVN;src:url(../f/3f4d46.ttf);font-weight:400}
+@font-face{font-family:BVN;src:url(../f/86f2e0.ttf);font-weight:700}
+@font-face{font-family:BVN;src:url(../f/384876.ttf);font-weight:900}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 BVN,system-ui,sans-serif}
+img,svg,canvas{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button,a.cta,.o{min-height:48px;min-width:48px;cursor:pointer}
+a.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:4px solid var(--vien,#1d4ed8);outline-offset:3px}
+.loi{display:none;font-weight:700}.loi.hien{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style><style>
+:root{--n:#0B1C63;--x:#1F46D8;--b:#C9D8E8;--vien:#D6006C}
+body{background:#DCE8F4;color:var(--n)}h1,h2,h3{font-family:Tahoma,Verdana,sans-serif;font-weight:700;letter-spacing:-.045em;line-height:1.02}
+.tb{background:linear-gradient(#fff,#A9C0D8);border-bottom:3px solid var(--n);padding:12px 18px;font-weight:900;display:flex;justify-content:space-between}
+.mo{padding:24px 18px;display:grid;grid-template-columns:1fr 128px;gap:4px 10px;align-items:end;max-width:1060px;margin:auto}.mo h1{font-size:clamp(46px,12.6vw,104px);grid-column:1/-1;margin-bottom:8px}.mo p{font-size:18px;align-self:start}.mo .cta{grid-column:1/-1;width:max-content;margin-top:12px}.ng{grid-row:2/3;grid-column:2}
+.cta,#go{background:linear-gradient(#FF6BB0,#D6006C 55%,#B0005A);background-color:#C00062;color:#fff;border:3px solid var(--n);border-radius:12px;font-weight:900;font-size:20px;padding:13px 26px;box-shadow:inset 0 3px 0 #ffffff90}
+.cs{background:#F6FAFF;border:3px solid var(--n);border-radius:12px 12px 4px 4px;box-shadow:inset 0 0 0 4px #A9C0D8,7px 8px 0 #0b1c6340;margin:0 14px 20px;overflow:hidden}.cs h3{background:linear-gradient(90deg,#0B1C63,#2D5BFF);background-color:#143099;color:#fff;font-size:18px;letter-spacing:0;padding:11px 16px}.trong{padding:16px 18px 20px}
+#demo{max-width:760px;margin:auto;padding-top:14px;scroll-margin-top:0}#demo h2{font-size:clamp(32px,8.6vw,54px);padding:0 16px 14px}
+.o{display:block;width:100%;text-align:left;background:linear-gradient(#fff,#D5E2EF);border:2px solid var(--n);border-radius:8px;font-weight:700;padding:0 16px;margin-top:8px;font-size:18px}.o[aria-pressed=true]{background:var(--n);color:#fff}.hai{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hai .o{text-align:center;padding-inline:6px}.o:disabled{background:#d9dee4;color:#5b6470;border-color:#8b95a1;cursor:not-allowed}
+#kq{font-weight:700;font-size:20px;line-height:1.35}#kq small{display:block;font-weight:400;font-size:17px;margin-top:6px}.nha h3{background:#0a6b4d}.ban h3{background:#A30052}.loi{color:#A30052;margin:0 18px 12px}#go{margin:0 14px 24px;width:calc(100% - 28px)}
+#xong{margin:0 14px 24px;background:var(--n);color:#fff;border-radius:12px;padding:26px}#xong h2{font-size:36px}#xong p{margin-top:8px}#lai{margin-top:14px;border:2px solid #fff;background:none;border-radius:8px;padding:0 20px;font-weight:700}.sau{max-width:760px;margin:auto;padding:14px 18px 34px}.sau h2{font-size:32px}.sau p{margin-top:8px}footer{padding:18px;font-size:16px;background:var(--n);color:#fff}
+@media(min-width:900px){.mo{grid-template-columns:1fr 280px;padding:36px 20px}.mo h1{grid-column:1}.ng{grid-row:1/4}.mo p{font-size:21px}}
+</style></head><body><div class="tb"><span>Bitfix Corner</span><span>Phone repair</span></div><main><section class="mo"><h1>Won’t charge? Wait.</h1><p>Some dead phones only need a toothpick. Tell us what yours does and try one quick check first.</p><div class="ng" data-h="lo"></div><a class="cta" href="#demo">Book a bench check</a></section>
+<section id="demo"><h2>What does it do?</h2><div class="cs"><h3>1. Pick what you see</h3><div class="trong" role="group" aria-label="What you see"><button type="button" class="o s" id="s1" data-v="0">Cable falls out or wiggles</button><button type="button" class="o s" id="s2" data-v="1">Plugged in, nothing happens</button><button type="button" class="o s" id="s3" data-v="2">The back is bulging</button></div></div>
+<div class="cs" id="b2" hidden><h3>2. Quick check</h3><div class="trong"><p id="th" style="font-weight:700"></p><div class="hai" role="group" aria-label="Check result"><button type="button" class="o r" id="r1" data-v="1">Yes</button><button type="button" class="o r" id="r2" data-v="0">No</button></div></div></div>
+<div class="cs" id="b3"><h3 id="td">Next step</h3><div class="trong" id="kq" aria-live="polite">Your next step shows up here.</div></div>
+<div class="cs"><h3>If it needs the bench</h3><div class="trong"><div class="hai" role="group" aria-label="Drop-off time"><button type="button" class="o g" id="g1" data-v="today at 5 PM">Today, 5 PM</button><button type="button" class="o g" id="g2" data-v="tomorrow at 10 AM">Tomorrow, 10 AM</button></div></div></div><p class="loi" id="loi"></p><button type="button" id="go">Book a bench check</button></section><section id="xong" hidden></section>
+<section class="sau"><h2>On the bench</h2><p>We look at the port, the battery and the board, then tell you what is wrong and what it costs. You decide after that.</p></section></main><footer>Bitfix Corner is a fictional shop. Checks and times are sample data. Drawn in code by TJ’s studio.</footer>
+<script>// Dùng chung cho 20 trang mẫu. Mọi thứ chạy trong trang: không fetch, không lưu, không gửi đi đâu.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+  chon(sel,cb){const o=$$(sel);o.forEach(b=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')||'false');b.addEventListener('click',()=>{if(b.disabled)return;o.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v,b)})})},
+  an(){const x=$('#xong');if(x)x.hidden=true},   // đổi lựa chọn hoặc có lỗi thì phiếu cũ không còn đúng
+  loi(id,chu){if(chu)T.an();const e=$(id);e.textContent=chu||'';e.classList.toggle('hien',!!chu);if(chu)e.setAttribute('role','alert');return !chu},
+  // Phiếu xác nhận: luôn nói rõ đây là bản thử, không có gì được gửi.
+  xong(tieude,dong){const x=$('#xong');x.hidden=false;x.innerHTML=`<h2 id="xt" tabindex="-1">${tieude}</h2><p id="xd">${dong}</p><p class="ghi">This is a demo. Nothing was sent, saved or booked.</p><button type="button" id="lai">Start over</button>`;
+    $('#lai').onclick=()=>{location.hash='';location.reload()};$('#xt').focus({preventScroll:true});x.scrollIntoView({block:'center'})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='go'&&b.id!=='lai')T.an()},true);document.addEventListener('input',T.an,true);
+</script><script>// N10: điện thoại có mặt và tay chân, thân bạc bóng. kieu: chet (hết pin), lo, vui; phong: lưng phồng
+let _g=0;function may(kieu='lo'){const i='bf'+(_g++);return `<svg viewBox="0 0 520 820" aria-hidden="true"><defs><linearGradient id="${i}" x1="0" x2="1"><stop offset="0" stop-color="#F7FBFF"/><stop offset=".35" stop-color="#9DB4CC"/><stop offset=".6" stop-color="#EAF3FB"/><stop offset="1" stop-color="#6F8AA8"/></linearGradient><linearGradient id="${i}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${kieu==='vui'?'#5CF2C0':'#2D5BFF'}"/><stop offset="1" stop-color="${kieu==='vui'?'#12A5D8':'#0B1C63'}"/></linearGradient></defs>
+<g fill="none" stroke="#0B1C63" stroke-width="26" stroke-linecap="round"><path d="${kieu==='vui'?'M100 400Q20 340 30 240M420 400Q500 340 490 240':'M100 400Q20 460 50 560M420 400Q500 460 470 560'}"/><path d="M190 690V780M330 690V780M190 784h-46M330 784h46"/></g>
+<rect x="86" y="40" width="348" height="660" rx="62" fill="url(#${i})" stroke="#0B1C63" stroke-width="12"/><rect x="118" y="104" width="284" height="500" rx="26" fill="url(#${i}s)" stroke="#0B1C63" stroke-width="9"/><path d="M134 120h150l-110 300h-40Z" fill="#fff" opacity=".16"/><circle cx="260" cy="652" r="26" fill="#EAF3FB" stroke="#0B1C63" stroke-width="8"/><rect x="220" y="66" width="80" height="14" rx="7" fill="#0B1C63"/>
+${kieu==='vui'?'<path d="M172 300q24-34 48 0M300 300q24-34 48 0" stroke="#0B1C63" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M200 370q60 76 120 0Z" fill="#0B1C63"/>':`<ellipse cx="198" cy="296" rx="21" ry="${kieu==='chet'?7:27}" fill="#fff"/><ellipse cx="322" cy="296" rx="21" ry="${kieu==='chet'?7:27}" fill="#fff"/><path d="M214 412q46-40 92 0" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"/><rect x="196" y="480" width="116" height="54" rx="10" fill="none" stroke="#fff" stroke-width="9"/><rect x="316" y="496" width="12" height="22" fill="#fff"/><rect x="206" y="490" width="16" height="34" fill="#FF5577"/>`}</svg>`}
+const H={lo:()=>may('lo'),vui:()=>may('vui'),chet:()=>may('chet')};document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=H[e.dataset.h]());
+</script><script>
+const S=[['Cable is loose','Unplug it and switch it off. Shine a light into the port. See fluff in there?',['nha','Fix it at home','Lift the fluff out with a dry wooden toothpick.','Go slowly, no metal. Then plug it in again.'],['ban','Bring it in','The port is clean, so it may be worn.','A technician should look at it.']],['No charge at all','Try another cable and another plug. An empty phone can need ten minutes. Does it wake up?',['nha','Fix it at home','Your old cable or plug is the problem.','Test them one at a time, then replace the bad one.'],['ban','Bring it in','Two cables, still dark. Time for the bench.','It could be the battery or the port.']],['Bulging back','',null,['ban','Stop charging it','Unplug it now and don’t press on it.','A swollen battery can catch fire. Bring it in today.']]];const PHONG=2;let s=-1,r=null,g='';
+const ra=x=>{$('#b3').className='cs '+x[0];$('#td').textContent=x[1];$('#kq').innerHTML=x[2]+`<small>${x[3]}</small>`};
+T.chon('.s',v=>{s=+v;r=null;$('#g2').disabled=s===PHONG;if(s===PHONG&&g.startsWith('tomorrow')){g='';$('#g2').setAttribute('aria-pressed','false')}T.loi('#loi');$$('.r').forEach(b=>b.setAttribute('aria-pressed','false'));$('#b2').hidden=!S[s][1];$('#th').textContent=S[s][1];if(S[s][1]){$('#b3').className='cs';$('#td').textContent='Next step';$('#kq').textContent='Do the quick check, then tap Yes or No.'}else{r='0';ra(S[s][3])}});
+T.chon('.r',v=>{r=v;T.loi('#loi');ra(S[s][v==='1'?2:3])});T.chon('.g',v=>{g=v;T.loi('#loi')});
+$('#go').onclick=()=>{if(!T.loi('#loi',s<0?'Pick what you see first.':r===null?'Do the quick check first.':!g?(s===PHONG?'Pick today. A bulging battery should not wait.':'Pick a drop-off time.'):''))return;T.xong('The bench is yours.',`${S[s][0]}. Drop it off ${g}.${s===PHONG?' Until then, keep it unplugged and don’t press on it.':''}`)};
+</script></body></html>

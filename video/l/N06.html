@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Patchwork Sunday Market: plan your hour</title>
+<style>/* Phần nền chung của 20 trang: chỉ luật dễ đọc, dễ bấm. Kiểu dáng nằm riêng trong từng trang. */
+@font-face{font-family:BVN;src:url(../f/3f4d46.ttf);font-weight:400}
+@font-face{font-family:BVN;src:url(../f/86f2e0.ttf);font-weight:700}
+@font-face{font-family:BVN;src:url(../f/384876.ttf);font-weight:900}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 BVN,system-ui,sans-serif}
+img,svg,canvas{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button,a.cta,.o{min-height:48px;min-width:48px;cursor:pointer}
+a.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:4px solid var(--vien,#1d4ed8);outline-offset:3px}
+.loi{display:none;font-weight:700}.loi.hien{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style><style>
+:root{--k:#FFF4DC;--x:#27425E;--d:#B23A26;--n:#3A221A;--vien:#B23A26}
+body{background:var(--k);color:var(--n)}h1,h2{font-family:"Century Gothic",Futura,sans-serif;font-weight:700;line-height:1;letter-spacing:-.05em}
+.mo{background:var(--x);color:#fff;margin:12px;border-radius:26px;padding:20px;outline:4px dashed var(--k);outline-offset:-12px;overflow:hidden;display:grid;grid-template-columns:1fr 104px}.mo h1{font-size:clamp(46px,12.5vw,96px);grid-column:1/-1;margin:12px 6px}.mo p{margin:0 6px 16px;font-size:18px}.mo b{padding:6px;grid-column:1/-1}.ng{width:120px;margin:0 0 -40px;align-self:end}
+.cta,#go{background:#E0A32E;color:var(--n);border:0;border-radius:14px;font-weight:900;font-size:20px;padding:14px 26px}.mo .cta{margin:0 6px 14px;width:max-content;align-self:end}
+#demo{padding:26px 18px;max-width:1100px;margin:auto;scroll-margin-top:0}#demo h2{font-size:clamp(36px,9.4vw,60px)}#demo>p{margin:8px 0 14px}
+.loc{display:flex;flex-wrap:wrap;gap:8px}.f{border:3px solid var(--n);border-radius:14px;background:none;font-weight:700;padding:0 11px;flex:1}.f[aria-pressed=true]{background:var(--n);color:var(--k)}
+.bd{position:relative;aspect-ratio:700/560;margin:16px 0;border-radius:18px;overflow:hidden}.bd svg{position:absolute;inset:0;width:100%;height:100%}.s{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--k);border:4px solid var(--n);font-weight:900;font-size:17px;padding:0}.s.mo2{opacity:.28}.s[aria-pressed=true]{background:#E0A32E;transform:scale(1.12)}
+#kq{background:var(--n);color:var(--k);border-radius:18px;padding:18px 20px;font-weight:700;font-size:20px;min-height:104px}#kq small{display:block;font-weight:400;font-size:17px}.loi{color:#9c2413;margin-top:12px}#go{width:100%;margin-top:16px;background:var(--d);color:#fff}
+#xong{margin:18px;background:#E0A32E;border-radius:26px;padding:28px;outline:4px dashed var(--k);outline-offset:-12px}#xong h2{font-size:38px}#xong p{margin-top:10px}#lai{margin-top:12px;border:3px solid var(--n);border-radius:14px;background:none;padding:0 20px;font-weight:700}
+.th{padding:20px 24px 30px;max-width:1100px;margin:auto}.th h2{font-size:32px}.th p{margin-top:8px;max-width:56ch}footer{padding:20px 24px;font-size:16px}
+@media(min-width:900px){.mo{grid-template-columns:1fr 330px;padding:30px 50px;max-width:1240px;margin:16px auto}.mo h1{grid-column:1}.mo .ng{grid-column:2;grid-row:1/6;width:300px;margin-bottom:-140px}.mo b{grid-column:1}#demo{display:grid;grid-template-columns:1.3fr .9fr;gap:0 40px}#demo .bd{grid-row:3/9;grid-column:1}#demo h2,#demo>p:first-of-type{grid-column:1/-1}#demo .ph{grid-column:2}}
+</style></head><body><main><section class="mo"><b>Patchwork Sunday Market</b><h1>One hour. Your best stalls.</h1><p>A handmade market by the river. Mark what you love and we stitch the shortest walk.</p><div class="ng" data-h="vui"></div><a class="cta" href="#demo">Save my route</a></section>
+<section id="demo"><h2>Where first?</h2><p>Pick what you came for, then tap the numbers you like.</p><div class="bd" id="bd"><svg viewBox="0 0 700 560" aria-hidden="true" id="sv"></svg></div>
+<div class="ph"><div class="loc" role="group" aria-label="Show me"><button type="button" class="f" id="f1" data-v="wool">Wool</button><button type="button" class="f" id="f2" data-v="toys">Toys</button><button type="button" class="f" id="f3" data-v="food">Food</button><button type="button" class="f" id="f4" data-v="paper">Paper</button></div></div>
+<div class="ph" style="margin-top:14px"><div id="kq" aria-live="polite">Tap a number on the map to add a stop.</div><p class="loi" id="loi"></p><button type="button" id="go">Save my route</button></div></section><section id="xong" hidden></section>
+<section class="th"><h2>Rain or shine</h2><p>The stalls sit under the old rail arches. Dogs on a lead are welcome, and most stalls take cards.</p></section></main><footer>Patchwork Sunday Market is a fictional market. Stalls and walking times are sample data. Drawn in code by TJ’s studio.</footer>
+<script>// Dùng chung cho 20 trang mẫu. Mọi thứ chạy trong trang: không fetch, không lưu, không gửi đi đâu.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+  chon(sel,cb){const o=$$(sel);o.forEach(b=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')||'false');b.addEventListener('click',()=>{if(b.disabled)return;o.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v,b)})})},
+  an(){const x=$('#xong');if(x)x.hidden=true},   // đổi lựa chọn hoặc có lỗi thì phiếu cũ không còn đúng
+  loi(id,chu){if(chu)T.an();const e=$(id);e.textContent=chu||'';e.classList.toggle('hien',!!chu);if(chu)e.setAttribute('role','alert');return !chu},
+  // Phiếu xác nhận: luôn nói rõ đây là bản thử, không có gì được gửi.
+  xong(tieude,dong){const x=$('#xong');x.hidden=false;x.innerHTML=`<h2 id="xt" tabindex="-1">${tieude}</h2><p id="xd">${dong}</p><p class="ghi">This is a demo. Nothing was sent, saved or booked.</p><button type="button" id="lai">Start over</button>`;
+    $('#lai').onclick=()=>{location.hash='';location.reload()};$('#xt').focus({preventScroll:true});x.scrollIntoView({block:'center'})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='go'&&b.id!=='lai')T.an()},true);document.addEventListener('input',T.an,true);
+</script><script>// N06: chợ vá vải. Mọi hình là mảnh vải, đường chỉ khâu.
+const VAI=['#3B5B7A','#C8452F','#E0A32E','#6F8F6B','#8C4A6B','#D9825B'];
+const SAP=[['Wool & Loop','wool',70,70],['Tiny Trains','toys',250,60],['Jam Yesterday','food',430,80],['Paper Moon','paper',600,60],['Knit Wit','wool',610,210],['Puppet Post','toys',120,220],['Bun Voyage','food',300,210],['Ink & Fold','paper',450,230],['Wooden Zoo','toys',540,360],['Pickle Pete','food',90,370],['Felt Friends','toys',330,370],['Card Table','paper',210,480]];
+const chi=(d,m='#FFF4DC',w=9)=>`<path d="${d}" fill="none" stroke="${m}" stroke-width="${w}" stroke-dasharray="26 15" stroke-linecap="round"/>`;
+function ban(chon=[],loc='',nut=false){let o='';for(let y=0;y<4;y++)for(let x=0;x<5;x++){const m=VAI[(x*3+y*5+(x*y))%6];o+=`<g transform="rotate(${((x*7+y*3)%5)-2} ${x*140+70} ${y*140+70})"><rect x="${x*140-3}" y="${y*140-3}" width="146" height="146" fill="${m}"/>${(x+y)%3===0?`<g fill="#ffffff2b">${[0,1,2,3].map(i=>`<circle cx="${x*140+30+i*28}" cy="${y*140+40+(i%2)*50}" r="9"/>`).join('')}</g>`:(x+y)%3===1?`<path d="M${x*140} ${y*140+35}h140M${x*140} ${y*140+70}h140M${x*140} ${y*140+105}h140" stroke="#00000026" stroke-width="9"/>`:''}</g>`}
+ o+=Array.from({length:4},(_,i)=>chi(`M${(i+1)*140} 0V560`,'#ffffff88',4)).join('')+[1,2,3].map(i=>chi(`M0 ${i*140}H700`,'#ffffff88',4)).join('');return o}
+const G0=[40,540];const _nho={};function tuyen(ds){const k=[...ds].sort((a,b)=>a-b),id=k.join();if(_nho[id])return _nho[id];const n=k.length,P=k.map(i=>[SAP[i][2],SAP[i][3]]),x=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),D=Array.from({length:1<<n},()=>Array(n).fill(1e9)),T=D.map(r=>r.map(()=>-1));P.forEach((p,i)=>D[1<<i][i]=x(G0,p));for(let m=1;m<1<<n;m++)for(let i=0;i<n;i++)if(D[m][i]<1e9)for(let j=0;j<n;j++)if(!(m>>j&1)){const c=D[m][i]+x(P[i],P[j]),q=m|1<<j;if(c<D[q][j]){D[q][j]=c;T[q][j]=i}}let m=(1<<n)-1,i=D[m].indexOf(Math.min(...D[m]));const d=D[m][i],r=[];while(i>=0){r.unshift(k[i]);const j=T[m][i];m^=1<<i;i=j}return _nho[id]={r,phut:Math.max(1,Math.round(d/130))}}   // đường ngắn nhất từ cổng qua mọi gian đã chọn
+const duong=ds=>'M'+G0.join(' ')+tuyen(ds).r.map(i=>`L${SAP[i][2]} ${SAP[i][3]}`).join('');
+const nguoi=vui=>`<svg viewBox="0 0 600 1000" aria-hidden="true"><path d="M90 1200L150 640Q300 560 450 640L510 1200Z" fill="#8C4A6B"/><path d="M150 760h300M136 860h330M126 960h350" stroke="#FFF4DC" stroke-width="8" stroke-dasharray="22 14"/><path d="M260 520h80v110q-40 40-80 0Z" fill="#B97A52"/><path d="M150 300C140 120 460 120 450 300V420H150Z" fill="#3A221A"/>
+<path d="M176 330C176 210 424 210 424 330V430C424 580 176 580 176 430Z" fill="#D79A6C"/><path d="M168 340C170 200 300 200 330 210C420 200 436 280 432 340C390 270 330 262 300 262C250 262 200 290 168 340Z" fill="#3A221A"/>
+${[150,450].map(x=>[430,490,550,610].map((y,i)=>`<ellipse cx="${x+(i%2?6:-6)}" cy="${y}" rx="${40-i*4}" ry="36" fill="#3A221A"/>`).join('')+`<rect x="${x-30}" y="636" width="60" height="26" rx="10" fill="#E0A32E"/>`).join('')}
+<path d="M150 260Q300 170 450 260L462 214Q300 110 138 214Z" fill="#C8452F"/>${chi('M160 236Q300 146 440 236','#FFF4DC',6)}
+${vui?'<path d="M222 398q22-26 44 0M334 398q22-26 44 0" stroke="#3A221A" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M250 460q50 58 100 0Z" fill="#7A2318"/>':'<circle cx="244" cy="396" r="14" fill="#3A221A"/><circle cx="356" cy="396" r="14" fill="#3A221A"/><path d="M212 366l50-22M388 366l-50-22" stroke="#3A221A" stroke-width="12" stroke-linecap="round"/><path d="M262 484q38-28 76 0" stroke="#3A221A" stroke-width="12" fill="none" stroke-linecap="round"/>'}<circle cx="206" cy="446" r="24" fill="#C8452F" opacity=".45"/><circle cx="394" cy="446" r="24" fill="#C8452F" opacity=".45"/>
+<path d="M360 760h190v230H360Z" fill="#E0A32E"/><path d="M400 760q0-90 55-90t55 90" stroke="#C8452F" stroke-width="16" fill="none"/>${chi('M376 776h158v198H376Z','#FFF4DC',5)}</svg>`;
+const H={vui:()=>nguoi(1),buon:()=>nguoi(0)};document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=H[e.dataset.h]());
+</script><script>
+let ch=[];$('#bd').insertAdjacentHTML('beforeend',SAP.map((s,i)=>`<button type="button" class="s" id="s${i+1}" aria-pressed="false" aria-label="${s[0]}, ${s[1]}" style="left:${s[2]/7}%;top:${s[3]/5.6}%">${i+1}</button>`).join(''));
+function ve(){$('#sv').innerHTML=ban()+(ch.length?`<path d="${duong(ch)}" fill="none" stroke="#3A221A" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>`+chi(duong(ch),'#FFF4DC',11):'')+'<circle cx="40" cy="540" r="17" fill="#FFF4DC"/>';if(ch.length){const x=tuyen(ch);$('#kq').innerHTML=`${ch.length} ${ch.length>1?'stops':'stop'}, about ${x.phut} ${x.phut>1?'minutes':'minute'} of walking.<small>${x.r.map(i=>SAP[i][0]).join(' → ')}</small>`}}ve();
+$$('.s').forEach((b,i)=>b.onclick=()=>{ch=ch.includes(i)?ch.filter(x=>x!==i):[...ch,i];b.setAttribute('aria-pressed',ch.includes(i));T.loi('#loi');if(!ch.length)$('#kq').textContent='Tap a number on the map to add a stop.';ve()});
+T.chon('.f',v=>{$$('.s').forEach((b,i)=>b.classList.toggle('mo2',SAP[i][1]!==v));T.loi('#loi');if(!ch.length)$('#kq').innerHTML=`${SAP.filter(s=>s[1]===v).length} stalls for ${v}.<small>Tap the ones you like.</small>`});
+$('#go').onclick=()=>{if(!T.loi('#loi',ch.length?'':'Tap at least one stall first.'))return;T.xong('Your route is ready.',tuyen(ch).r.map(i=>SAP[i][0]).join(', then ')+'.')};
+</script></body></html>

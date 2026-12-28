@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glosshop 2K: see your shirt before you send the order</title>
+<style>/* Phần nền chung của 20 trang: chỉ luật dễ đọc, dễ bấm. Kiểu dáng nằm riêng trong từng trang. */
+@font-face{font-family:BVN;src:url(../f/3f4d46.ttf);font-weight:400}
+@font-face{font-family:BVN;src:url(../f/86f2e0.ttf);font-weight:700}
+@font-face{font-family:BVN;src:url(../f/384876.ttf);font-weight:900}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 BVN,system-ui,sans-serif}
+img,svg,canvas{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button,a.cta,.o{min-height:48px;min-width:48px;cursor:pointer}
+a.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:4px solid var(--vien,#1d4ed8);outline-offset:3px}
+.loi{display:none;font-weight:700}.loi.hien{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style><style>
+:root{--n:#3A0633;--h:#FF8CCB;--d:#B80068;--vien:#3A0633}
+body{background:#FFD3EA;color:var(--n)}h1,h2{font-family:"Segoe UI Black","Trebuchet MS",sans-serif;font-weight:700;line-height:.96;letter-spacing:-.05em}
+.mo{background:radial-gradient(circle at 80% 10%,#fff,#FF8CCB 60%);background-color:#FF8CCB;padding:20px 20px 130px;border-bottom:6px solid var(--n);position:relative;overflow:hidden}.mo h1{font-size:clamp(56px,15.4vw,130px);margin:14px 0 10px}.mo p{font-weight:700;font-size:18px;max-width:27ch;margin-bottom:18px}.mo .a0{position:absolute;right:-14px;bottom:-34px;width:190px;transform:rotate(12deg)}
+.cta,#go{background:var(--n);color:#fff;border:0;border-radius:99px;font-weight:900;font-size:20px;padding:15px 28px}.mo .cta{position:relative}
+#demo{padding:24px 18px;max-width:1060px;margin:auto;scroll-margin-top:0}#demo h2{font-size:clamp(36px,9.6vw,60px)}.nen{position:relative;border:5px solid var(--n);border-radius:34px;background:repeating-conic-gradient(#fff 0 25%,#FFE6F3 0 50%) 0 0/44px 44px;margin:14px 0}.nen svg{height:250px;margin:auto}
+.mau{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.m{background:#fff;border:4px solid var(--n);border-radius:18px;font-weight:700;font-size:16px;padding:6px 0 8px;min-height:74px}.m i{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 2px;border:3px solid var(--n);box-shadow:inset 6px 6px 0 #ffffff90}.m[aria-pressed=true],.c[aria-pressed=true]{background:var(--n);color:#fff}.co{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}.c{background:#fff;border:4px solid var(--n);border-radius:18px;font-weight:900;font-size:19px;padding:0}
+#kq{background:#fff;border:4px dashed var(--n);border-radius:20px;padding:14px 18px;margin:14px 0;font-weight:700;font-size:20px;min-height:66px;display:flex;align-items:center}.loi{color:#9c004f;margin-bottom:12px}#go{width:100%;background:var(--d)}
+#xong{margin:8px 18px 28px;background:#fff;border:5px solid var(--n);border-radius:34px;padding:26px;transform:rotate(-1deg);max-width:1020px}#xong h2{font-size:42px;color:var(--d)}#xong p{margin-top:8px}#lai{margin-top:12px;border:4px solid var(--n);border-radius:99px;background:none;font-weight:700;padding:0 22px}
+.sau{padding:14px 20px 34px;max-width:1060px;margin:auto}.sau h2{font-size:34px}.sau p{margin-top:8px;max-width:54ch}footer{background:var(--n);color:#fff;padding:20px;font-size:16px}
+@media(min-width:900px){.mo{padding:40px 7vw 60px}.mo h1{max-width:8ch}.mo .a0{width:440px;right:6vw;bottom:-90px}#demo{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}#demo h2{grid-column:1/-1}.nen{grid-row:2/7}.nen svg{height:480px}.mau{margin-top:14px}#xong{margin:8px auto 28px}}
+</style></head><body><main><section class="mo"><b>Glosshop 2K</b><h1>No more wrong shirts.</h1><p>Tap a color and a size. What you see is the order we read.</p><a class="cta" href="#demo">Send my exact order</a><div class="a0" id="a0"></div></section>
+<section id="demo"><h2>Build your shirt</h2><div class="nen" id="ao"></div><div class="mau" role="group" aria-label="Color" id="mau"></div><div class="co" role="group" aria-label="Size" id="co"></div><div id="kq" aria-live="polite">Tap a color, then a size.</div><div><p class="loi" id="loi"></p><button type="button" id="go">Send my exact order</button></div></section><section id="xong" hidden></section>
+<section class="sau"><h2>Still like to chat?</h2><p>Good. Ask us anything in messages. The order itself comes from this page, so nobody has to scroll back and guess.</p></section></main><footer>Glosshop 2K is a fictional shop. Shirts and sizes are sample data. Drawn in code by TJ’s studio.</footer>
+<script>// Dùng chung cho 20 trang mẫu. Mọi thứ chạy trong trang: không fetch, không lưu, không gửi đi đâu.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+  chon(sel,cb){const o=$$(sel);o.forEach(b=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')||'false');b.addEventListener('click',()=>{if(b.disabled)return;o.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v,b)})})},
+  an(){const x=$('#xong');if(x)x.hidden=true},   // đổi lựa chọn hoặc có lỗi thì phiếu cũ không còn đúng
+  loi(id,chu){if(chu)T.an();const e=$(id);e.textContent=chu||'';e.classList.toggle('hien',!!chu);if(chu)e.setAttribute('role','alert');return !chu},
+  // Phiếu xác nhận: luôn nói rõ đây là bản thử, không có gì được gửi.
+  xong(tieude,dong){const x=$('#xong');x.hidden=false;x.innerHTML=`<h2 id="xt" tabindex="-1">${tieude}</h2><p id="xd">${dong}</p><p class="ghi">This is a demo. Nothing was sent, saved or booked.</p><button type="button" id="lai">Start over</button>`;
+    $('#lai').onclick=()=>{location.hash='';location.reload()};$('#xt').focus({preventScroll:true});x.scrollIntoView({block:'center'})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='go'&&b.id!=='lai')T.an()},true);document.addEventListener('input',T.an,true);
+</script><script>// N11: áo bóng như nhãn dán, mèo là hình in trên áo và cũng là nhân vật
+const MAU=[['Bubble','#FF5FB2','#C40070'],['Sky','#4FB8FF','#0A62B8'],['Lime','#B4F02C','#5B8A00'],['Grape','#9B6BFF','#4F22B8']];let _a=0;
+const meo=(vui=1,m='#fff')=>`<path d="M-90 -40L-84 -130L-30 -84Q0 -92 30 -84L84 -130L90 -40Q104 70 0 78Q-104 70-90-40Z" fill="${m}" stroke="#3A0633" stroke-width="10" stroke-linejoin="round"/>${vui?'<path d="M-54 -14q16-22 32 0M22 -14q16-22 32 0" stroke="#3A0633" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-22 22q22 30 44 0Z" fill="#C40070"/>':'<ellipse cx="-38" cy="-12" rx="13" ry="17" fill="#3A0633"/><ellipse cx="38" cy="-12" rx="13" ry="17" fill="#3A0633"/><path d="M-22 38q22-24 44 0" stroke="#3A0633" stroke-width="10" fill="none" stroke-linecap="round"/>'}<path d="M-96 14h-40M-94 34l-36 12M96 14h40M94 34l36 12" stroke="#3A0633" stroke-width="7" stroke-linecap="round"/><ellipse cx="-62" cy="22" rx="15" ry="10" fill="#FF9CCB"/><ellipse cx="62" cy="22" rx="15" ry="10" fill="#FF9CCB"/>`;
+const than='M190 80Q300 150 410 80L590 170L530 320L460 290V600H140V290L70 320L10 170Z';
+function ao11(c=0,co='M',vien=1){const m=MAU[c],i='ao'+(_a++);return `<svg viewBox="-20 40 640 600" aria-hidden="true"><defs><linearGradient id="${i}" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="${m[2]}" stop-opacity=".55"/></linearGradient></defs>${vien?`<path d="${than}" fill="#fff" stroke="#fff" stroke-width="46" stroke-linejoin="round"/>`:''}<path d="${than}" fill="${m[1]}" stroke="#3A0633" stroke-width="11" stroke-linejoin="round"/><path d="${than}" fill="url(#${i})"/><path d="M190 80Q300 150 410 80Q300 190 190 80Z" fill="${m[2]}"/><g transform="translate(300 370)">${meo(1)}</g><rect x="376" y="520" width="${co.length>1?92:66}" height="58" rx="10" fill="#fff" stroke="#3A0633" stroke-width="7"/><text x="${co.length>1?422:409}" y="564" font-family="Arial" font-weight="900" font-size="42" text-anchor="middle" fill="#3A0633">${co}</text></svg>`}
+// mèo mặc áo: to = áo rộng thùng thình sai màu; vừa = đúng
+function meo_mac(sai=1){const m=MAU[sai?2:0],s=sai?1.45:1;return `<svg viewBox="-70 -40 940 1040" aria-hidden="true"><path d="M330 860v100M470 860v100" stroke="#fff" stroke-width="66" stroke-linecap="round"/><path d="M330 860v100M470 860v100" stroke="#3A0633" stroke-width="10" fill="none" opacity=".0"/><g transform="translate(400 ${sai?450:490}) scale(${s} ${sai?1.02:.86}) translate(-300 -80)"><path d="${than}" fill="${m[1]}" stroke="#3A0633" stroke-width="12" stroke-linejoin="round"/><path d="M160 110L150 280L190 130Z" fill="#fff" opacity=".6"/>${sai?'<path d="M200 330q100 40 200 0M190 430q110 40 220 0" stroke="#5B8A00" stroke-width="9" fill="none"/>':`<g transform="translate(300 380)">${meo(1)}</g>`}</g><g transform="translate(400 330) scale(2.35)">${meo(!sai)}</g></svg>`}
+</script><script>
+let m=-1,c='';$('#a0').innerHTML=ao11(1,'S');const ve=()=>{$('#ao').innerHTML=ao11(m<0?0:m,c||'?');$('#kq').textContent=m<0?(c?`Size ${c}. Now tap a color.`:'Tap a color, then a size.'):c?`1 cat shirt, ${MAU[m][0]}, size ${c}.`:`${MAU[m][0]}. Now tap a size.`};
+$('#mau').innerHTML=MAU.map((x,i)=>`<button type="button" class="m" id="m${i}" data-v="${i}"><i style="background:${x[1]}"></i>${x[0]}</button>`).join('');$('#co').innerHTML=['S','M','L','XL','2X'].map(x=>`<button type="button" class="c" id="c${x}" data-v="${x}">${x}</button>`).join('');ve();
+T.chon('.m',v=>{m=+v;T.loi('#loi');ve()});T.chon('.c',v=>{c=v;T.loi('#loi');ve()});
+$('#go').onclick=()=>{if(!T.loi('#loi',m<0?'Tap a color first.':!c?'Tap a size.':''))return;T.xong('That’s the one!',`1 cat shirt, ${MAU[m][0]}, size ${c}. No guessing.`)};
+</script></body></html>

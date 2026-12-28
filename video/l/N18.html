@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aisle Signal: follow a sales drop to one shelf</title>
+<style>/* Phần nền chung của 20 trang: chỉ luật dễ đọc, dễ bấm. Kiểu dáng nằm riêng trong từng trang. */
+@font-face{font-family:BVN;src:url(../f/3f4d46.ttf);font-weight:400}
+@font-face{font-family:BVN;src:url(../f/86f2e0.ttf);font-weight:700}
+@font-face{font-family:BVN;src:url(../f/384876.ttf);font-weight:900}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 BVN,system-ui,sans-serif}
+img,svg,canvas{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button,a.cta,.o{min-height:48px;min-width:48px;cursor:pointer}
+a.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:4px solid var(--vien,#1d4ed8);outline-offset:3px}
+.loi{display:none;font-weight:700}.loi.hien{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style><style>
+:root{--n:#1A1433;--t:#2A2150;--c:#FF9A7D;--v:#FFE14A;--s:#F3EFFF;--vien:#FFE14A}
+body{background:var(--n);color:var(--s)}h1,h2{font-family:"Franklin Gothic Medium","Arial Narrow",sans-serif;font-weight:400;line-height:.98;letter-spacing:-.025em}
+.mo{position:relative;overflow:hidden;padding:20px 6vw 0;background:linear-gradient(#1A1433,#4A2A66)}.mo h1{font-size:clamp(50px,7.4vw,118px);margin:14px 0;max-width:10ch}.mo p{font-size:19px;max-width:38ch;margin-bottom:18px}.cta,#go{background:var(--v);color:var(--n);border:0;border-radius:4px;font-weight:900;font-size:20px;padding:15px 26px}.mo svg{width:min(760px,150%);margin:10px auto -80px}
+#demo{padding:30px 6vw;scroll-margin-top:0}#demo h2{font-size:clamp(34px,4vw,58px);margin-bottom:12px}.b{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.o{background:var(--t);border:2px solid #8f83c9;border-radius:4px;font-weight:700;padding:7px 6px;line-height:1.25}.o small{display:block;font-size:16px;font-weight:400}.o[aria-pressed=true]{background:var(--s);color:var(--n)}
+#kq{font:400 26px/1.2 "Franklin Gothic Medium",sans-serif;margin:18px 0 10px;min-height:62px}.h{display:grid;grid-template-columns:1fr auto auto;gap:14px;padding:12px;border-top:2px solid #54488a;font-variant-numeric:tabular-nums}.h.x{background:var(--c);color:var(--n);font-weight:700}#nho{margin-top:10px;font-size:17px;color:#cfc6f2}.loi{color:#ffb7a3;margin-top:12px}#go{margin-top:16px;width:100%}
+#xong{margin:0 6vw 30px;background:var(--v);color:var(--n);padding:26px;border-radius:4px}#xong h2{font-size:40px}#xong p{margin-top:8px}#lai{margin-top:12px;border:3px solid var(--n);background:none;border-radius:4px;font-weight:700;padding:0 20px}.sau{padding:34px 6vw;background:var(--t)}.sau h2{font-size:36px}.sau p{margin-top:8px;max-width:58ch}footer{padding:20px 6vw;font-size:16px;color:#cfc6f2}
+@media(min-width:900px){.mo{min-height:600px;padding-top:36px}.mo svg{position:absolute;right:-40px;top:20px;width:880px;margin:0}.mo>*:not(svg){position:relative;z-index:2}#demo{display:grid;grid-template-columns:.9fr 1.1fr;gap:0 5vw}#demo h2{grid-column:1/-1}.ph{grid-column:2;grid-row:2/6}}
+</style></head><body><main><section class="mo"><b>Aisle Signal</b><h1>Sales fell. But where?</h1><p>For managers of many shops. Go from the whole city to one shelf in two taps.</p><a class="cta" href="#demo">Find my sales drop</a><svg viewBox="-450 -180 900 720" aria-hidden="true" id="ct"></svg></section>
+<section id="demo"><h2>Follow the drop</h2><div><div class="b" role="group" aria-label="Area" id="vg"></div><div class="b" role="group" aria-label="Shop" id="ts"></div></div><div class="ph"><div id="kq" aria-live="polite"></div><div id="bang"></div><p id="nho"></p></div><div><p class="loi" id="loi"></p><button type="button" id="go">Find my sales drop</button></div></section><section id="xong" hidden></section>
+<section class="sau"><h2>Where, not why</h2><p>Sales numbers can point at a shelf. They can’t see a broken fridge or a road closure. The last step is a phone call to the shop.</p></section></main><footer>Aisle Signal is a fictional service. Shops and sales are sample data. Drawn in code by TJ’s studio.</footer>
+<script>// Dùng chung cho 20 trang mẫu. Mọi thứ chạy trong trang: không fetch, không lưu, không gửi đi đâu.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+  chon(sel,cb){const o=$$(sel);o.forEach(b=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')||'false');b.addEventListener('click',()=>{if(b.disabled)return;o.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v,b)})})},
+  an(){const x=$('#xong');if(x)x.hidden=true},   // đổi lựa chọn hoặc có lỗi thì phiếu cũ không còn đúng
+  loi(id,chu){if(chu)T.an();const e=$(id);e.textContent=chu||'';e.classList.toggle('hien',!!chu);if(chu)e.setAttribute('role','alert');return !chu},
+  // Phiếu xác nhận: luôn nói rõ đây là bản thử, không có gì được gửi.
+  xong(tieude,dong){const x=$('#xong');x.hidden=false;x.innerHTML=`<h2 id="xt" tabindex="-1">${tieude}</h2><p id="xd">${dong}</p><p class="ghi">This is a demo. Nothing was sent, saved or booked.</p><button type="button" id="lai">Start over</button>`;
+    $('#lai').onclick=()=>{location.hash='';location.reload()};$('#xt').focus({preventScroll:true});x.scrollIntoView({block:'center'})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='go'&&b.id!=='lai')T.an()},true);document.addEventListener('input',T.an,true);
+</script><script>// N18: thành phố nhìn xiên từ trên. Mỗi khối là một ô [x,y,cao,vùng]; tủ lạnh có mặt là nhân vật
+const I=(x,y,z=0)=>[(x-y)*60,(x+y)*34-z],P=a=>'M'+a.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')+'Z';
+const V={East:['#FF7A59','#C94A3B','#8E2C36'],Central:['#6C7BFF','#4450C4','#2A3186'],West:['#35C2B0','#1E8C86','#125C62']};
+function khoi(x,y,h,v,toi=0,w=.8){const m=toi?['#3A3557','#2A2645','#1C1933']:V[v],a=I(x,y,h),b=I(x+w,y,h),c=I(x+w,y+w,h),d=I(x,y+w,h),B=I(x+w,y),C=I(x+w,y+w),D=I(x,y+w);let s=`<path d="${P([a,b,c,d])}" fill="${m[0]}"/><path d="${P([b,c,C,B])}" fill="${m[2]}"/><path d="${P([d,c,C,D])}" fill="${m[1]}"/>`;
+ for(let i=1;i*26<h-6;i++)for(let j=0;j<2;j++){const sang=!toi&&((x*7+y*13+i*5+j*3)%5)>1,z=h-i*26,p=I(x+.12+j*.36,y+w,z),q=I(x+.36+j*.36,y+w,z),e=I(x+w,y+.12+j*.36,z),f=I(x+w,y+.36+j*.36,z),k=t=>[t[0],t[1]+13];s+=`<path d="${P([p,q,k(q),k(p)])}" fill="${sang?'#FFE29A':'#00000038'}"/><path d="${P([e,f,k(f),k(e)])}" fill="${sang&&j?'#FFD070':'#00000030'}"/>`}return s}
+const vung=(x,y)=>x>=4?'East':y>=4?'West':'Central',cao=(x,y)=>x>=5&&y>=2&&y<=4?30+(x+y)%3*9:38+((x*37+y*53+x*y*11)%7)*22,TIEM=[5,2];
+// tối: chỉ tiệm bị giảm tắt đèn; loc: chỉ sáng một vùng
+function pho(toi=1,loc='',goi=0){let s='';for(let v of ['Central','East','West']){const o=v==='Central'?[[0,0],[4,0],[4,4],[0,4]]:v==='East'?[[4,0],[7,0],[7,7],[4,7]]:[[0,4],[4,4],[4,7],[0,7]];s+=`<path d="${P(o.map(p=>I(p[0]-.08,p[1]-.08)))}" fill="${V[v][2]}" opacity=".45" stroke="${V[v][0]}" stroke-width="3"/>`}
+ for(let t=0;t<13;t++)for(let x=0;x<7;x++){const y=t-x;if(y<0||y>6)continue;const v=vung(x,y),c=x===TIEM[0]&&y===TIEM[1];s+=`<g opacity="${loc&&loc!==v?.22:1}">${khoi(x,y,c?74:cao(x,y),v,c&&toi)}${c?(()=>{const q=I(x+.4,y+.4,150);return `<g transform="translate(${q[0]} ${q[1]})"><path d="M0 62L-20 26A34 34 0 1 1 20 26Z" fill="${goi?'#7CF0B4':'#FFE14A'}" stroke="#1A1433" stroke-width="6"/><path d="${goi?'M-14 -20q-4 30 26 34l6 -10-12 -8-6 5q-6 -4-7 -11l6 -5-5 -11Z':'M0 -26V6M0 16v3'}" stroke="#1A1433" stroke-width="9" stroke-linecap="round" fill="none"/></g>`})():''}</g>`}return s}
+function tu(vui=0){return `<svg viewBox="0 0 520 900" aria-hidden="true"><rect x="60" y="40" width="400" height="800" rx="46" fill="${vui?'#E9FBFF':'#A9B6D8'}" stroke="#1A1433" stroke-width="14"/><rect x="100" y="90" width="320" height="560" rx="22" fill="${vui?'#8FE8FF':'#6F86B8'}" stroke="#1A1433" stroke-width="11"/>${[0,1,2].map(r=>`<path d="M100 ${260+r*180}H420" stroke="#1A1433" stroke-width="11"/>`+(1?[0,1,2,3].map(c=>`<rect x="${122+c*74}" y="${150+r*180+((r===1)?20:0)}" width="50" height="${r===1?84:104}" rx="13" fill="${['#FF7A59','#FFE14A','#35C2B0','#6C7BFF'][(c+r)%4]}" stroke="#1A1433" stroke-width="7"/>`).join(''):r===1?`<rect x="180" y="380" width="50" height="60" rx="13" fill="#4d4877" stroke="#1A1433" stroke-width="7" transform="rotate(82 205 410)"/>`:'')).join('')}
+<g stroke="#1A1433" stroke-width="13" stroke-linecap="round" fill="none"><path d="M130 840v40M390 840v40"/>${vui?'<path d="M200 716q20-26 40 0M280 716q20-26 40 0"/><path d="M226 752q34 42 68 0Z" fill="#1A1433"/><path d="M60 460Q0 400 14 320M460 460Q520 400 506 320" stroke-width="20"/><rect x="468" y="230" width="46" height="92" rx="12" fill="#1A1433"/>':'<path d="M192 714l46 -16M328 714l-46 -16M220 784q40-36 80 0"/><circle cx="222" cy="734" r="6"/><circle cx="298" cy="734" r="6"/><path d="M60 460Q10 540 26 620M460 460Q510 540 494 620" stroke-width="20"/>'}</g></svg>`}
+</script><script>
+// [tuần trước, tuần này] theo vùng → tiệm → nhóm hàng. Mọi con số trên trang cộng từ đây.
+const S={East:{Lakeside:{'Cold drinks':[3100,1900],Snacks:[1800,1780],Bread:[1200,1210]},Hilltop:{'Cold drinks':[2400,2420],Snacks:[1500,1490],Bread:[900,910]}},Central:{Station:{'Cold drinks':[4100,4130],Snacks:[2600,2580],Bread:[1700,1720]},Market:{'Cold drinks':[2900,2880],Snacks:[2100,2130],Bread:[1400,1390]}},West:{Harbor:{'Cold drinks':[2200,2210],Snacks:[1300,1290],Bread:[800,820]},Garden:{'Cold drinks':[1900,1880],Snacks:[1100,1110],Bread:[700,690]}}};
+const cong=o=>Array.isArray(o)?o[1]-o[0]:Object.values(o).reduce((a,x)=>a+cong(x),0),tien=n=>n===0?'$0':(n<0?'−$':'+$')+Math.abs(n).toLocaleString('en-US'),xg=n=>n===0?'flat':`${n<0?'down':'up'} $${Math.abs(n).toLocaleString('en-US')}`;let v='',t='';
+$('#ct').innerHTML=pho(1);$('#kq').textContent=`The whole chain is ${xg(cong(S))} on last week. Pick an area.`;$('#vg').innerHTML=Object.keys(S).map((k,i)=>`<button type="button" class="o vv" id="v${i+1}" data-v="${k}">${k}<small>${tien(cong(S[k]))}</small></button>`).join('');
+T.chon('.vv',k=>{v=k;t='';T.loi('#loi');$('#bang').innerHTML='';$('#nho').textContent='';$('#kq').textContent=`${k} is ${xg(cong(S[k]))}. Now pick a shop.`;$('#ts').innerHTML=Object.keys(S[k]).map((x,i)=>`<button type="button" class="o tt" id="t${i+1}" data-v="${x}">${x}<small>${tien(cong(S[k][x]))}</small></button>`).join('');
+ T.chon('.tt',x=>{t=x;T.loi('#loi');const h=Object.entries(S[v][x]).map(([n,a])=>[n,a,cong(a)]).sort((a,b)=>a[2]-b[2]),w=h[0],lon=w[2]<=-500;$('#kq').textContent=lon?`${x} lost most on ${w[0].toLowerCase()}: ${xg(w[2])}.`:`${x} looks steady. No shelf moved more than $${Math.max(...h.map(q=>Math.abs(q[2])))}.`;$('#bang').innerHTML='<div class="h"><span>Shelf</span><span>This week</span><b>Change</b></div>'+h.map(q=>`<div class="h ${lon&&q===w?'x':''}"><span>${q[0]}</span><span>$${q[1][1].toLocaleString('en-US')}</span><b>${tien(q[2])}</b></div>`).join('');$('#nho').textContent=lon?'Next step: call the shop and ask about that shelf.':''})});
+$('#go').onclick=()=>{if(!T.loi('#loi',!v?'Pick an area first.':!t?'Pick a shop.':''))return;T.xong('Your shops, same two taps.',`We would start with areas, then shops, then shelves, the way you just opened ${t}.`)};
+</script></body></html>

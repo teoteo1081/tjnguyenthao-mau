@@ -1,0 +1,2 @@
+// máy ghi từ ghep.mjs: thẻ kiểu thứ i mở bộ GHEP[i]
+window.GHEP=["MX10","AD19","LX01","NG04","NG20","NG11","AD08","LX15","MX04","LX18","LX20","AD18","LX08","LX02","AD14","AD04","MX16","AD20","MX02","AD05","AD02","NG02","AD07","MX12","MX07","NG07","MX01","NG06","AD16","AD12","LX03","MX03","LX13","MX14","AD17","MX19","NG08","NG05","LX17","NG16","NG17","NG19","LX05","AD10","MX11","NG14","MX08","NG03","MX18","AD11"];

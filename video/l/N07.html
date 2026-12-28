@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mudlark Studio: pick what you want to make</title>
+<style>/* Phần nền chung của 20 trang: chỉ luật dễ đọc, dễ bấm. Kiểu dáng nằm riêng trong từng trang. */
+@font-face{font-family:BVN;src:url(../f/3f4d46.ttf);font-weight:400}
+@font-face{font-family:BVN;src:url(../f/86f2e0.ttf);font-weight:700}
+@font-face{font-family:BVN;src:url(../f/384876.ttf);font-weight:900}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 BVN,system-ui,sans-serif}
+img,svg,canvas{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button,a.cta,.o{min-height:48px;min-width:48px;cursor:pointer}
+a.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:4px solid var(--vien,#1d4ed8);outline-offset:3px}
+.loi{display:none;font-weight:700}.loi.hien{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style><style>
+:root{--d:#A5462A;--m:#22304A;--k:#F3E9DA;--vien:#22304A}
+body{background:var(--k);color:var(--m)}h1,h2{font-family:"Book Antiqua",Palatino,serif;font-weight:700;line-height:1.02;letter-spacing:-.03em}
+.mo{padding:22px;display:grid;justify-items:start;border-bottom:14px solid var(--d)}.mo h1{font-size:clamp(50px,14vw,112px);margin:14px 0 8px}.mo p{font-size:19px;max-width:32ch;margin-bottom:16px}.mo svg{width:210px;justify-self:end;margin:-10px 0 -16px}.cta,#go{background:var(--m);color:#fff;border:0;border-radius:0;font-weight:700;font-size:20px;padding:15px 26px}
+#demo{background:var(--d);color:#fff;padding:36px 22px;scroll-margin-top:0}#demo h2{font-size:clamp(38px,10vw,64px)}
+.hai{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.o{background:var(--k);color:var(--m);border:0;padding:10px 10px 14px;font-weight:700;font-size:20px;border-bottom:10px solid #cbb89d}.o svg{height:120px;margin:auto}.o[aria-pressed=true]{border-color:var(--m);background:#fff}
+#kq{font:700 25px/1.25 "Book Antiqua",serif;min-height:64px;margin:16px 0}.so{width:100%;border-collapse:collapse;background:var(--k);color:var(--m)}.so th,.so td{padding:12px 14px;text-align:left;border-bottom:3px solid #dfcfb7;vertical-align:top}.so th{width:38%}
+.ng{display:grid;gap:10px;margin-top:18px}.n{background:none;border:3px solid #fff;color:#fff;font-weight:700}.n[aria-pressed=true]{background:#fff;color:var(--m)}.loi{background:#fff;color:#8d1f0c;padding:8px 14px;margin-top:14px}#go{width:100%;margin-top:18px}
+#xong{padding:36px 22px}#xong h2{font-size:42px;color:var(--d)}#xong p{margin-top:10px}#lai{margin-top:14px;border:3px solid var(--m);background:none;padding:0 22px;font-weight:700}.th{padding:34px 22px}.th h2{font-size:34px}.th p{margin-top:10px;max-width:56ch}footer{padding:20px 22px;font-size:16px;border-top:3px solid var(--m)}
+@media(min-width:900px){.mo{grid-template-columns:1fr 440px;padding:40px 7vw 50px}.mo svg{width:420px;grid-column:2;grid-row:1/5}#demo{display:grid;grid-template-columns:1fr 1fr;gap:0 5vw;padding:56px 7vw}#demo .phai{grid-column:2;grid-row:1/4}}
+</style></head><body><main><section class="mo"><b>Mudlark Studio</b><h1>Make a cup. Or a plate.</h1><p>Pottery classes for first-timers. Start with the thing you want to take home, and we name the class for you.</p><a class="cta" href="#demo">Book this clay class</a><svg viewBox="0 60 600 480" aria-hidden="true" data-h="coc"></svg></section>
+<section id="demo"><div><h2>What will you make?</h2><div class="hai" role="group" aria-label="Object"><button type="button" class="o" id="c1" data-v="0"><svg viewBox="0 60 600 480" aria-hidden="true" data-h="coc"></svg>A cup</button><button type="button" class="o" id="c2" data-v="1"><svg viewBox="0 60 600 480" aria-hidden="true" data-h="dia"></svg>A plate</button></div></div>
+<div class="phai"><div id="kq" aria-live="polite">Tap one to see how that class works.</div><table class="so" id="so" hidden></table></div>
+<div><div class="ng" role="group" aria-label="Start date" id="ng"></div><p class="loi" id="loi"></p><button type="button" id="go">Book this clay class</button></div></section><section id="xong" hidden></section>
+<section class="th"><h2>Why the wait?</h2><p>Clay dries slowly, then goes through two firings. We glaze it between them and tell you when it is ready to pick up.</p></section></main><footer>Mudlark Studio is a fictional studio. Classes and dates are sample data. Drawn in code by TJ’s studio.</footer>
+<script>// Dùng chung cho 20 trang mẫu. Mọi thứ chạy trong trang: không fetch, không lưu, không gửi đi đâu.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+  chon(sel,cb){const o=$$(sel);o.forEach(b=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')||'false');b.addEventListener('click',()=>{if(b.disabled)return;o.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v,b)})})},
+  an(){const x=$('#xong');if(x)x.hidden=true},   // đổi lựa chọn hoặc có lỗi thì phiếu cũ không còn đúng
+  loi(id,chu){if(chu)T.an();const e=$(id);e.textContent=chu||'';e.classList.toggle('hien',!!chu);if(chu)e.setAttribute('role','alert');return !chu},
+  // Phiếu xác nhận: luôn nói rõ đây là bản thử, không có gì được gửi.
+  xong(tieude,dong){const x=$('#xong');x.hidden=false;x.innerHTML=`<h2 id="xt" tabindex="-1">${tieude}</h2><p id="xd">${dong}</p><p class="ghi">This is a demo. Nothing was sent, saved or booked.</p><button type="button" id="lai">Start over</button>`;
+    $('#lai').onclick=()=>{location.hash='';location.reload()};$('#xt').focus({preventScroll:true});x.scrollIntoView({block:'center'})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='go'&&b.id!=='lai')T.an()},true);document.addEventListener('input',T.an,true);
+</script><script>// N07: khối in trên đất nung. Cục đất có mặt, biến hình thành cốc hoặc đĩa. x: 0 cục đất, 1 cốc
+function dat(kieu='cuc',vui=0,x=1){const mat=(cx,cy,s=1)=>`<g transform="translate(${cx} ${cy}) scale(${s})">${vui?'<path d="M-62 0q18-24 36 0M26 0q18-24 36 0" stroke="#22304A" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M-36 30q36 46 72 0Z" fill="#22304A"/>':'<circle cx="-44" cy="0" r="13" fill="#22304A"/><circle cx="44" cy="0" r="13" fill="#22304A"/><path d="M-72 -26l40-14M72 -26l-40-14" stroke="#22304A" stroke-width="10" stroke-linecap="round"/><path d="M-20 44q10-18 20 0t20 0" stroke="#22304A" stroke-width="10" fill="none" stroke-linecap="round"/>'}<ellipse cx="-78" cy="30" rx="18" ry="11" fill="#F3E9DA" opacity=".5"/><ellipse cx="78" cy="30" rx="18" ry="11" fill="#F3E9DA" opacity=".5"/></g>`;
+ const van=(d)=>`<path d="${d}" fill="none" stroke="#8F3B1F" stroke-width="7" stroke-linecap="round" opacity=".55"/>`;
+ if(kieu==='coc')return `<g><path d="M430 190q130-10 120 110t-140 110" fill="none" stroke="#C4603C" stroke-width="46"/><path d="M130 130H470L440 470Q430 510 390 510H210Q170 510 160 470Z" fill="#C4603C"/><ellipse cx="300" cy="130" rx="170" ry="40" fill="#8F3B1F"/><path d="M142 210Q300 250 458 210L452 262Q300 302 148 262Z" fill="#22304A"/>${van('M170 420q130 34 260 0M176 456q124 30 248 0')}${mat(300,340)}</g>`;
+ if(kieu==='dia')return `<g><ellipse cx="300" cy="330" rx="270" ry="190" fill="#C4603C"/><ellipse cx="300" cy="318" rx="250" ry="168" fill="#D77A52"/><ellipse cx="300" cy="318" rx="176" ry="112" fill="none" stroke="#22304A" stroke-width="20" stroke-dasharray="34 22"/>${mat(300,306,.95)}</g>`;
+ return `<g><path d="M80 470C40 330 130 170 270 160C420 130 560 260 530 420C530 520 440 520 300 520S110 540 80 470Z" fill="#C4603C"/>${van('M150 250q60-60 130-56M440 230q50 50 56 110M130 440q30 40 90 44')}${mat(310,330,1.1)}</g>`}
+const van_tay=(m='#8F3B1F')=>Array.from({length:9},(_,i)=>`<ellipse cx="${300+i*3}" cy="${400-i*8}" rx="${250-i*28}" ry="${350-i*39}" fill="none" stroke="${m}" stroke-width="15" stroke-dasharray="${420-i*30} ${16+i*5}"/>`).join('');
+const la=`<path d="M0 60Q30 0 60 60Q30 120 0 60Z"/>`;
+document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=dat(e.dataset.h,1));
+</script><script>
+const L=[['a cup','the wheel class',[['Your hands','The wheel spins. You pull the wall up.'],['You come','Two evenings'],['Hard part','Keeping it centered'],['Take home','After three weeks']],['Tue 5 and Tue 12, 7 PM','Thu 7 and Thu 14, 7 PM']],['a plate','the slab class',[['Your hands','You roll clay flat, like dough.'],['You come','One afternoon'],['Hard part','Keeping it flat'],['Take home','After two weeks']],['Sat 9, 2 PM','Sun 10, 2 PM']]];let c=-1,g='';
+T.chon('.o',v=>{c=+v;g='';T.loi('#loi');const x=L[c];$('#kq').textContent=`For ${x[0]}, take ${x[1]}.`;$('#so').hidden=false;$('#so').innerHTML=x[2].map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');$('#ng').innerHTML=x[3].map((d,i)=>`<button type="button" class="n" id="d${i+1}" data-v="${d}">${d}</button>`).join('');T.chon('.n',v=>{g=v;T.loi('#loi')})});
+$('#go').onclick=()=>{if(!T.loi('#loi',c<0?'Tap a cup or a plate first.':!g?'Pick a start date.':''))return;T.xong('Your stool is waiting.',`${L[c][1][0].toUpperCase()+L[c][1].slice(1)}, ${g}. You make ${L[c][0]}.`)};
+</script></body></html>

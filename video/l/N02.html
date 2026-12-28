@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Low Tide Barbers: see open chairs before you walk over</title>
+<style>/* Phần nền chung của 20 trang: chỉ luật dễ đọc, dễ bấm. Kiểu dáng nằm riêng trong từng trang. */
+@font-face{font-family:BVN;src:url(../f/3f4d46.ttf);font-weight:400}
+@font-face{font-family:BVN;src:url(../f/86f2e0.ttf);font-weight:700}
+@font-face{font-family:BVN;src:url(../f/384876.ttf);font-weight:900}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 BVN,system-ui,sans-serif}
+img,svg,canvas{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button,a.cta,.o{min-height:48px;min-width:48px;cursor:pointer}
+a.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:4px solid var(--vien,#1d4ed8);outline-offset:3px}
+.loi{display:none;font-weight:700}.loi.hien{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style><style>
+:root{--d:#0E0E10;--r:#C8141F;--x:#1E4BFF;--vien:#FFD400}
+body{background:var(--d);color:#fff}h1,h2{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-stretch:75%;font-weight:700;text-transform:uppercase;line-height:.88;letter-spacing:-.02em}
+.soc{height:26px;background:repeating-linear-gradient(115deg,#fff 0 26px,var(--r) 26px 52px,#fff 52px 78px,var(--x) 78px 104px)}
+.mo{position:relative;padding:22px 20px 34px;overflow:hidden}.mo h1{font-size:clamp(72px,21vw,190px);margin:14px 0}.mo p{max-width:23ch;font-size:18px;margin-bottom:20px;background:var(--d);position:relative}
+.gh{position:absolute;right:-34px;bottom:8px;width:170px;transform:rotate(8deg);opacity:.95}.ten{font-weight:700}
+.cta,#go{background:var(--r);color:#fff;border:0;font-weight:900;font-size:20px;padding:16px 28px;border-radius:0}.cta{position:relative}
+#demo{background:#fff;color:var(--d);padding:34px 20px;scroll-margin-top:0}#demo h2{font-size:clamp(50px,14vw,86px)}
+.tho{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.t{background:#fff;border:4px solid var(--d);padding:8px 4px 10px;font-weight:700}.t div{width:78%;margin:auto}.t[aria-pressed=true]{background:#FFD400}
+.gio{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}.g{aspect-ratio:1;border-radius:50%;border:4px solid var(--d);background:#fff;font-weight:700;padding:0;width:100%}.g:disabled{background:repeating-linear-gradient(45deg,#ddd 0 6px,#f3f3f3 6px 12px);background-color:#e8e8e8;color:#5a5a5a;border-color:#a5a5a5;cursor:not-allowed}.g[aria-pressed=true]{background:var(--r);color:#fff}
+#kq{margin:22px 0;border-left:12px solid var(--x);padding:12px 16px;font-weight:700;font-size:20px;min-height:76px;display:flex;align-items:center;background:#eef1ff}.loi{color:var(--r);margin:0 0 12px}#go{width:100%}
+#xong{background:#FFD400;color:var(--d);padding:30px 20px}#xong h2{font-size:58px}#xong p{margin-top:10px;font-weight:700}#xong .ghi{font-weight:400}#lai{margin-top:14px;background:var(--d);color:#fff;border:0;padding:0 22px;font-weight:700}
+.giai{padding:34px 20px}.giai h2{font-size:48px}.giai p{margin-top:12px;max-width:52ch}footer{padding:20px;font-size:16px;color:#cfcfd4}
+@media(min-width:900px){.mo{padding:40px 6vw 60px}.gh{right:8vw;width:400px;top:10px;bottom:auto}.hai{display:grid;grid-template-columns:1.4fr 1fr}#demo{padding:50px 6vw}.gio{grid-template-columns:repeat(6,1fr)}.giai{padding:50px 40px}.mo h1{max-width:7ch}}
+</style></head><body><div class="soc"></div><main><section class="mo"><div class="gh" data-h="ghe"></div><span class="ten">Low Tide Barbers</span><h1>Your chair is open.</h1><p>A three-chair barbershop. Pick a barber, see the times still open, and skip the bench.</p><a class="cta" href="#demo">Save my chair</a></section>
+<div class="hai"><section id="demo"><h2>Who cuts it?</h2><div class="tho" role="group" aria-label="Barber"><button type="button" class="t" id="b0" data-v="0"><div data-h="t0"></div>Marlo</button><button type="button" class="t" id="b1" data-v="1"><div data-h="t1"></div>Suki</button><button type="button" class="t" id="b2" data-v="2"><div data-h="t2"></div>Otis</button></div>
+<div class="gio" id="gio" role="group" aria-label="Time today"></div><div id="kq" aria-live="polite">Pick a barber to see today’s open times.</div><p class="loi" id="loi"></p><button type="button" id="go">Save my chair</button></section>
+<section class="giai"><h2>Running late?</h2><p>We keep the chair for ten minutes, then it goes to the next person on the bench. Call the shop and we will move you to a later time.</p></section></div><section id="xong" hidden></section></main><div class="soc"></div>
+<footer>Low Tide Barbers is a fictional shop. Names and times are sample data. Drawn in code by TJ’s studio.</footer>
+<script>// Dùng chung cho 20 trang mẫu. Mọi thứ chạy trong trang: không fetch, không lưu, không gửi đi đâu.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+  chon(sel,cb){const o=$$(sel);o.forEach(b=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')||'false');b.addEventListener('click',()=>{if(b.disabled)return;o.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v,b)})})},
+  an(){const x=$('#xong');if(x)x.hidden=true},   // đổi lựa chọn hoặc có lỗi thì phiếu cũ không còn đúng
+  loi(id,chu){if(chu)T.an();const e=$(id);e.textContent=chu||'';e.classList.toggle('hien',!!chu);if(chu)e.setAttribute('role','alert');return !chu},
+  // Phiếu xác nhận: luôn nói rõ đây là bản thử, không có gì được gửi.
+  xong(tieude,dong){const x=$('#xong');x.hidden=false;x.innerHTML=`<h2 id="xt" tabindex="-1">${tieude}</h2><p id="xd">${dong}</p><p class="ghi">This is a demo. Nothing was sent, saved or booked.</p><button type="button" id="lai">Start over</button>`;
+    $('#lai').onclick=()=>{location.hash='';location.reload()};$('#xt').focus({preventScroll:true});x.scrollIntoView({block:'center'})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='go'&&b.id!=='lai')T.an()},true);document.addEventListener('input',T.an,true);
+</script><script>// N02: ba màu đen, trắng, đỏ và một chút xanh, như tờ rơi tiệm tóc in lưới. gon=true là sau khi cắt.
+function khach(gon){return `<svg viewBox="0 0 620 1100" aria-hidden="true"><g stroke="#0E0E10" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<path d="M40 1110C40 830 90 690 210 640L410 640C530 690 580 830 580 1110Z" fill="${gon?'#fff':'#E4202B'}"/>${gon?'':'<path d="M120 760h380M96 850h428M80 940h460M74 1030h472" stroke="#fff" stroke-width="26"/>'}
+<path d="M250 540h120v120q-60 60-120 0Z" fill="#fff"/><path d="M180 300C180 180 440 180 440 300L432 460C420 600 200 600 188 460Z" fill="#fff"/><path d="M182 392c-36-12-38 64 8 62M438 392c36-12 38 64-8 62" fill="#fff"/>
+${gon?`<path d="M176 340C150 130 300 100 350 120C460 110 470 240 444 340L430 268C380 250 300 262 250 226C220 240 200 268 194 300Z" fill="#0E0E10"/><path d="M204 262l36-34M212 296l30-26" stroke="#fff" stroke-width="6"/>
+<path d="M234 366q24-16 48 0M338 366q24-16 48 0" fill="none" stroke-width="12"/><circle cx="258" cy="400" r="12" fill="#0E0E10"/><circle cx="362" cy="400" r="12" fill="#0E0E10"/><path d="M256 490q54 52 108 0Z" fill="#E4202B"/>`
+:`<path d="M250 500q60-34 120 0" fill="none" stroke-width="13"/><path d="M140 560C90 260 180 90 310 96C440 90 530 260 480 560C460 520 452 470 440 430L420 452L392 420L372 456L340 418L316 458L286 420L262 456L236 420L214 452L184 428C176 480 160 530 140 560Z" fill="#0E0E10"/><path d="M200 200q40-60 100-66M250 260q30-60 90-70M330 220q50 20 70 70" stroke="#fff" stroke-width="6" fill="none"/>`}
+<path d="M312 ${gon?404:470}q-16 40 6 44" fill="none"/></g></svg>`}
+const ghe=(mau='#E4202B')=>`<svg viewBox="0 0 700 900" aria-hidden="true"><g stroke="#0E0E10" stroke-width="10" stroke-linejoin="round"><path d="M200 60h300q40 0 40 40v330H160V100q0-40 40-40Z" fill="${mau}"/><path d="M250 0h200v66H250Z" fill="#fff"/><path d="M120 330h70v190h-70ZM510 330h70v190h-70Z" fill="#fff"/><ellipse cx="350" cy="500" rx="235" ry="82" fill="${mau}"/><path d="M310 580h80v190h-80Z" fill="#fff"/><path d="M180 770h340l40 60H140Z" fill="#fff"/><path d="M220 130v240M300 130v240M400 130v240M480 130v240" stroke-width="6"/></g></svg>`;
+const tho=(i)=>{const T=['<path d="M40 74C34 20 126 20 120 74C104 50 60 50 40 74Z" fill="#0E0E10"/>','<circle cx="80" cy="30" r="22" fill="#0E0E10"/><path d="M36 84C30 26 130 26 124 84C110 56 56 56 36 84Z" fill="#0E0E10"/>','<path d="M44 100C44 146 116 146 116 100C104 120 56 120 44 100Z" fill="#0E0E10"/><path d="M40 66h80" stroke="#E4202B" stroke-width="16"/>'];return `<svg viewBox="0 0 160 170" aria-hidden="true"><path d="M10 170c0-40 30-44 70-44s70 4 70 44Z" fill="${['#E4202B','#1E4BFF','#0E0E10'][i]}"/><path d="M42 80C42 40 118 40 118 80V100C118 146 42 146 42 100Z" fill="#fff" stroke="#0E0E10" stroke-width="5"/>${T[i]}<circle cx="66" cy="90" r="5"/><circle cx="96" cy="90" r="5"/><path d="M66 110q14 12 28 0" fill="none" stroke="#0E0E10" stroke-width="5"/></svg>`};
+const H={dai:()=>khach(0),gon:()=>khach(1),ghe:()=>ghe(),t0:()=>tho(0),t1:()=>tho(1),t2:()=>tho(2)};
+document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=H[e.dataset.h]());
+</script><script>
+const G=['4:30','5:00','5:45','6:15','6:45','7:00','7:30','8:00'],TR=[['Marlo',[1,6]],['Suki',[3,4,7]],['Otis',[]]];let t=-1,g='';
+function ve(){$('#gio').innerHTML=G.map((x,i)=>`<button type="button" class="g" id="g${i}" data-v="${x}" ${t>=0&&TR[t][1].includes(i)?'':'disabled'}>${x}</button>`).join('');T.chon('.g',v=>{g=v;T.loi('#loi');$('#kq').textContent=`${TR[t][0]} has a chair for you at ${v} PM.`})}ve();
+T.chon('.t',v=>{t=+v;g='';ve();T.loi('#loi');const n=TR[t][1].length;$('#kq').textContent=n?`${TR[t][0]} has ${n} open times today.`:`${TR[t][0]} is full today. Try Suki, she has 3 open times.`});
+$('#go').onclick=()=>{if(!T.loi('#loi',t<0?'Pick a barber first.':!TR[t][1].length?`${TR[t][0]} is full today. Pick another barber.`:!g?'Pick an open time.':''))return;T.xong('Chair saved.',`${TR[t][0]}, today at ${g} PM.`)};
+</script></body></html>

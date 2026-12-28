@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offbeat Room: find the dance class at your speed</title>
+<style>/* Phần nền chung của 20 trang: chỉ luật dễ đọc, dễ bấm. Kiểu dáng nằm riêng trong từng trang. */
+@font-face{font-family:BVN;src:url(../f/3f4d46.ttf);font-weight:400}
+@font-face{font-family:BVN;src:url(../f/86f2e0.ttf);font-weight:700}
+@font-face{font-family:BVN;src:url(../f/384876.ttf);font-weight:900}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 BVN,system-ui,sans-serif}
+img,svg,canvas{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button,a.cta,.o{min-height:48px;min-width:48px;cursor:pointer}
+a.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:4px solid var(--vien,#1d4ed8);outline-offset:3px}
+.loi{display:none;font-weight:700}.loi.hien{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style><style>
+:root{--la:#B9F5C8;--dam:#132A1C;--hong:#FF3EA5;--hd:#B4005F;--vien:#B4005F}
+body{background:var(--la);color:var(--dam)}h1,h2{font-family:"Arial Black",Arial,sans-serif;font-weight:900;line-height:.92;letter-spacing:-.06em}
+.mo{display:grid;overflow:hidden;position:relative;padding:20px;background-image:radial-gradient(#132a1c22 26%,transparent 28%);background-size:14px 14px}.mo h1{font-size:clamp(56px,16.5vw,150px);margin:12px 0}.mo h1 em{font-style:normal;color:var(--hd)}.mo p{max-width:18ch;font-weight:700;margin-bottom:18px;font-size:18px}.mo svg{width:190px;position:absolute;right:-6px;bottom:-14px}
+.cta,#go{background:var(--dam);color:#fff;border:0;border-radius:14px;font-weight:900;font-size:20px;padding:15px 26px;width:max-content}
+#demo{background:var(--hong);padding:34px 20px;scroll-margin-top:0;color:var(--dam)}#demo h2{font-size:clamp(38px,10vw,66px)}#demo>p{font-weight:700;margin:8px 0}
+.san{background:#fff;border-radius:22px;overflow:hidden;position:relative;height:226px;margin:16px 0 0;display:grid;place-items:center}.san svg{height:218px}.nhanh{position:absolute;left:16px;top:12px;font:900 40px/1 "Arial Black",Arial}.nhanh small{display:block;font:700 16px BVN}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:60px;background:none}input[type=range]::-webkit-slider-runnable-track{height:20px;border-radius:10px;background:var(--dam)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:14px;background:var(--la);border:6px solid var(--dam);margin-top:-16px}
+.hai{display:flex;justify-content:space-between;font-weight:700}
+#kq{background:var(--dam);color:#fff;border-radius:22px;padding:18px 20px;margin:16px 0;font-weight:700;font-size:21px;min-height:112px}#kq small{display:block;font-weight:400;font-size:17px;margin-top:4px}.ngay{display:grid;grid-template-columns:1fr 1fr;gap:10px}.o{background:#fff;border:4px solid var(--dam);border-radius:14px;font-weight:700}.o[aria-pressed=true]{background:var(--dam);color:#fff}.loi{margin-top:12px;background:#fff;padding:8px 14px;border-radius:10px;color:#8a0043}#go{width:100%;margin-top:18px}
+#xong{padding:34px 20px}#xong h2{font-size:46px;color:var(--hd)}#xong p{margin-top:10px;font-weight:700}#xong .ghi{font-weight:400}#lai{margin-top:14px;border:4px solid var(--dam);background:none;border-radius:14px;padding:0 20px;font-weight:700}
+.ds{padding:34px 20px}.ds h2{font-size:36px}.ds p{margin-top:10px;max-width:54ch}footer{padding:20px;font-size:16px;border-top:4px solid var(--dam)}
+@media(min-width:900px){.mo{padding:30px 6vw 50px}.mo svg{width:380px;right:5vw}.mo p{max-width:30ch}#demo{padding:50px 6vw;display:grid;grid-template-columns:1fr 1fr;gap:0 50px}#demo h2,#demo>p:first-of-type{grid-column:1/-1}.san{height:440px;grid-row:3/9}.san svg{height:420px}}
+</style></head><body><main><section class="mo"><b>Offbeat Room</b><h1>Your speed <em>first.</em></h1><p>A dance studio for beginners. Find a speed you can follow, and we show the class that moves like that.</p><a class="cta" href="#demo">Try this class</a><svg viewBox="0 0 600 960" aria-hidden="true" id="m0"></svg></section>
+<section id="demo"><h2>Can you follow?</h2><p>Step along. Drag until it feels easy.</p><div class="san"><svg viewBox="0 0 600 960" aria-hidden="true" id="m1"></svg><div class="nhanh"><span id="bpm">110</span><small>beats a minute</small></div></div>
+<div><label class="sr" for="td">Tempo</label><input type="range" id="td" min="60" max="120" step="2" value="110"><div class="hai"><span>Slow</span><span>Fast</span></div></div>
+<div id="kq" aria-live="polite">Too fast? Good to know. Drag left.</div><div class="ngay" role="group" aria-label="Day"><button type="button" class="o" id="n1" data-v="Tuesday at 7 PM">Tue, 7 PM</button><button type="button" class="o" id="n2" data-v="Saturday at 10 AM">Sat, 10 AM</button></div><div><p class="loi" id="loi"></p><button type="button" id="go">Try this class</button></div></section>
+<section id="xong" hidden></section><section class="ds"><h2>Never danced?</h2><p>Come in sneakers and stand anywhere. The teacher counts out loud, and the first ten minutes are the same four steps.</p></section></main><footer>Offbeat Room is a fictional studio. Classes and times are sample data. Drawn in code by TJ’s studio.</footer>
+<script>// Dùng chung cho 20 trang mẫu. Mọi thứ chạy trong trang: không fetch, không lưu, không gửi đi đâu.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+  chon(sel,cb){const o=$$(sel);o.forEach(b=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')||'false');b.addEventListener('click',()=>{if(b.disabled)return;o.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v,b)})})},
+  an(){const x=$('#xong');if(x)x.hidden=true},   // đổi lựa chọn hoặc có lỗi thì phiếu cũ không còn đúng
+  loi(id,chu){if(chu)T.an();const e=$(id);e.textContent=chu||'';e.classList.toggle('hien',!!chu);if(chu)e.setAttribute('role','alert');return !chu},
+  // Phiếu xác nhận: luôn nói rõ đây là bản thử, không có gì được gửi.
+  xong(tieude,dong){const x=$('#xong');x.hidden=false;x.innerHTML=`<h2 id="xt" tabindex="-1">${tieude}</h2><p id="xd">${dong}</p><p class="ghi">This is a demo. Nothing was sent, saved or booked.</p><button type="button" id="lai">Start over</button>`;
+    $('#lai').onclick=()=>{location.hash='';location.reload()};$('#xt').focus({preventScroll:true});x.scrollIntoView({block:'center'})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='go'&&b.id!=='lai')T.an()},true);document.addEventListener('input',T.an,true);
+</script><script>// N03: vũ công bằng nét to, khớp xương tính theo pha nhịp. pha tăng 1 mỗi hai phách; tre: chậm nhịp; met: 0..1 loạng choạng
+function mua(pha,{ao='#FF3EA5',da='#132A1C',toc='#132A1C',met=0,vui=1}={}){const P=pha*Math.PI*2,s=Math.sin(P),c=Math.cos(P),n=Math.abs(Math.sin(P)),h=[300+s*34,560+n*34],v=[300+s*14+met*40,300+n*24],dau=[v[0]+s*-16+met*34,v[1]-128];
+ const khop=(a,b,l,be)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.min(Math.hypot(dx,dy),l*2-1),m=Math.sqrt(l*l-d*d/4),k=Math.hypot(dx,dy)||1;return[(a[0]+b[0])/2-dy/k*m*be,(a[1]+b[1])/2+dx/k*m*be]};
+ const t1=[v[0]-170-c*40,v[1]+(s>0?-110:130)+met*90],t2=[v[0]+170-c*40,v[1]+(s>0?120:-130)+met*70],c1=[180-(s>0?60:0),900-(s>0?70*n:0)],c2=[420+(s<0?60:0),900-(s<0?70*n:0)];
+ const vt=[v[0]-72,v[1]+6],vp=[v[0]+72,v[1]+6],k1=khop(vt,t1,118,1),k2=khop(vp,t2,118,-1),g1=khop([h[0]-40,h[1]],c1,190,1),g2=khop([h[0]+40,h[1]],c2,190,-1),o=x=>x.map(z=>z.toFixed(1)).join(' '),d=(...p)=>'M'+p.map(o).join('L');
+ return `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d([h[0]-40,h[1]],g1,c1)}M${o([h[0]+40,h[1]])}L${o(g2)}L${o(c2)}" stroke="${da}" stroke-width="74"/><path d="M${o(c1)}l-46 6M${o(c2)}l46 6" stroke="${ao}" stroke-width="54"/><path d="${d(v,h)}" stroke="${ao}" stroke-width="176"/><path d="${d(vt,k1,t1)}M${o(vp)}L${o(k2)}L${o(t2)}" stroke="${ao}" stroke-width="54"/><path d="M${o([v[0]*.5+dau[0]*.5,v[1]-40])}L${o(v)}" stroke="#F4B58A" stroke-width="50"/></g><circle cx="${t1[0]}" cy="${t1[1]}" r="31" fill="#F4B58A"/><circle cx="${t2[0]}" cy="${t2[1]}" r="31" fill="#F4B58A"/>
+<g transform="translate(${o(dau)}) rotate(${(-s*9+met*16).toFixed(1)})"><circle cx="-62" cy="-52" r="42" fill="${toc}"/><circle cx="62" cy="-52" r="42" fill="${toc}"/><circle r="84" fill="#F4B58A"/><path d="M-86 -4C-80 -96 80 -96 86 -4C50 -46 -50 -46 -86 -4Z" fill="${toc}"/>${vui?'<path d="M-46 8q14-18 28 0M18 8q14-18 28 0" stroke="#132A1C" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-26 30q26 34 52 0Z" fill="#132A1C"/>':'<circle cx="-32" cy="6" r="10" fill="#132A1C"/><circle cx="32" cy="6" r="10" fill="#132A1C"/><path d="M-50 -8l28 -12M50 -8l-28 -12" stroke="#132A1C" stroke-width="9" stroke-linecap="round"/><ellipse cy="42" rx="14" ry="17" fill="#132A1C"/>'}</g>`}
+</script><script>
+let ng='',pha=0,cu=0,keo=false;const L=()=>{const b=+$('#td').value;return b<=78?['Slow Groove','First time in a studio. Four steps, lots of repeats.']:b<=96?['Easy Bounce','You know a step or two. We add arms.']:['Full Speed','You have danced before. New routine each week.']};
+function hinh(){$('#m1').innerHTML=mua(pha,{ao:'#FF3EA5'});$('#m0').innerHTML=mua(pha*.8+.2,{ao:'#fff'})}
+function chay(ms){const b=+$('#td').value;pha+=Math.min(.1,(ms-cu)/1000)*b/120;cu=ms;hinh();if(window.T_PHIM===undefined)requestAnimationFrame(chay)}
+window.vePhim=t=>chay(t*1000);if(matchMedia('(prefers-reduced-motion:reduce)').matches){pha=.2;hinh()}else requestAnimationFrame(chay);
+$('#td').oninput=()=>{keo=true;const [a,b]=L();$('#bpm').textContent=$('#td').value;$('#kq').innerHTML=`Your class: ${a}.<small>${b}</small>`;T.loi('#loi')};
+T.chon('.o',v=>{ng=v;T.loi('#loi')});$('#go').onclick=()=>{if(!T.loi('#loi',!keo?'Drag the speed first.':!ng?'Pick a day.':''))return;T.xong('See you on the floor.',`${L()[0]}, ${ng}.`)};
+</script></body></html>

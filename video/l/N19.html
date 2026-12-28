@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harbor Team View: compare teams of different sizes fairly</title>
+<style>/* Phần nền chung của 20 trang: chỉ luật dễ đọc, dễ bấm. Kiểu dáng nằm riêng trong từng trang. */
+@font-face{font-family:BVN;src:url(../f/3f4d46.ttf);font-weight:400}
+@font-face{font-family:BVN;src:url(../f/86f2e0.ttf);font-weight:700}
+@font-face{font-family:BVN;src:url(../f/384876.ttf);font-weight:900}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 BVN,system-ui,sans-serif}
+img,svg,canvas{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button,a.cta,.o{min-height:48px;min-width:48px;cursor:pointer}
+a.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:4px solid var(--vien,#1d4ed8);outline-offset:3px}
+.loi{display:none;font-weight:700}.loi.hien{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style><style>
+:root{--n:#0B1E2E;--t:#143247;--v:#FFD987;--g:#F2E3C8;--vien:#FFD987}
+body{background:var(--n);color:var(--g)}h1,h2{font-family:Cambria,Georgia,serif;font-weight:700;line-height:1.02;letter-spacing:-.025em}
+.mo{padding:20px 6vw 30px;background:linear-gradient(#0B1E2E,#1F4A5E);position:relative;overflow:hidden}.mo h1{font-size:clamp(44px,6vw,92px);max-width:12ch;margin:14px 0}.mo p{font-size:19px;max-width:25ch;margin-bottom:18px}.mo .hd{position:absolute;right:-24px;bottom:-150px;width:120px}.cta,#go{background:var(--v);color:var(--n);border:0;border-radius:30px;font-weight:700;font-size:20px;padding:15px 28px}
+#demo{background:var(--g);color:var(--n);padding:30px 6vw;scroll-margin-top:0}#demo h2{font-size:clamp(34px,4vw,56px)}#demo>p{margin:8px 0 14px;max-width:56ch}.b{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}.o{background:none;border:3px solid var(--n);border-radius:30px;font-weight:700}.o[aria-pressed=true]{background:var(--n);color:var(--g)}
+#kq{font:700 23px/1.25 Cambria,serif;margin:18px 0 10px;min-height:58px}.d{border-top:2px solid #0b1e2e55;padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline}.d b{font-size:19px}.d strong{font:700 30px/1 Cambria,serif}.d .c{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px}.d i{width:15px;height:15px;border-radius:50%;border:2px solid var(--n)}.d i.s{background:#C98A17}.d.x{background:var(--n);color:var(--g);padding:14px;margin:0 -14px;border-radius:14px}.d.x i{border-color:var(--v)}.d.x i.s{background:var(--v)}.d small{grid-column:1/-1;font-size:16px}
+.loi{color:#8f2a16;margin-top:12px}#go{margin-top:16px;background:#A2412B;color:#fff;width:100%}#xong{padding:34px 6vw;background:#1F4A5E}#xong h2{font-size:40px}#xong p{margin-top:8px}#lai{margin-top:14px;border:2px solid var(--g);background:none;border-radius:30px;padding:0 22px;font-weight:700}.sau{padding:36px 6vw}.sau h2{font-size:36px}.sau p{margin-top:8px;max-width:60ch}footer{padding:20px 6vw;font-size:16px;color:#b9cbd6}
+@media(min-width:900px){.mo{padding:44px 6vw 90px}.mo p{max-width:40ch}.mo .hd{width:340px;right:9vw;bottom:-180px}#demo{display:grid;grid-template-columns:.8fr 1.2fr;gap:0 5vw}#demo h2,#demo>p:first-of-type{grid-column:1/-1}.ph{grid-column:2;grid-row:3/7}#go{width:max-content}}
+</style></head><body><main><section class="mo"><b>Harbor Team View</b><h1>Small team. Bad number?</h1><p>For managers of insurance advisors. Compare teams by share, not by size, before you decide who needs help.</p><a class="cta" href="#demo">See who needs support</a><div class="hd" id="hd"></div></section>
+<section id="demo"><h2>Who needs support?</h2><p>Each dot is one advisor. A filled dot met this month’s target.</p><div class="b" role="group" aria-label="Compare by"><button type="button" class="o" id="c1" data-v="dem">By count</button><button type="button" class="o" id="c2" data-v="ty">By share</button></div><div class="ph"><div id="kq" aria-live="polite">Pick how to compare the four teams.</div><div id="ds"></div></div><div><p class="loi" id="loi"></p><button type="button" id="go">See who needs support</button></div></section><section id="xong" hidden></section>
+<section class="sau"><h2>Three people is not a trend</h2><p>In a team of three, one person moves the share by 33 points. We show those teams, but we don’t rank them. Talk to them instead.</p></section></main><footer>Harbor Team View is a fictional service. Teams and targets are sample data. Drawn in code by TJ’s studio.</footer>
+<script>// Dùng chung cho 20 trang mẫu. Mọi thứ chạy trong trang: không fetch, không lưu, không gửi đi đâu.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+  chon(sel,cb){const o=$$(sel);o.forEach(b=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')||'false');b.addEventListener('click',()=>{if(b.disabled)return;o.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v,b)})})},
+  an(){const x=$('#xong');if(x)x.hidden=true},   // đổi lựa chọn hoặc có lỗi thì phiếu cũ không còn đúng
+  loi(id,chu){if(chu)T.an();const e=$(id);e.textContent=chu||'';e.classList.toggle('hien',!!chu);if(chu)e.setAttribute('role','alert');return !chu},
+  // Phiếu xác nhận: luôn nói rõ đây là bản thử, không có gì được gửi.
+  xong(tieude,dong){const x=$('#xong');x.hidden=false;x.innerHTML=`<h2 id="xt" tabindex="-1">${tieude}</h2><p id="xd">${dong}</p><p class="ghi">This is a demo. Nothing was sent, saved or booked.</p><button type="button" id="lai">Start over</button>`;
+    $('#lai').onclick=()=>{location.hash='';location.reload()};$('#xt').focus({preventScroll:true});x.scrollIntoView({block:'center'})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='go'&&b.id!=='lai')T.an()},true);document.addEventListener('input',T.an,true);
+</script><script>// N19: cảng đêm. Ngọn hải đăng có mặt là người quản lý; mỗi thuyền là một người, đèn sáng = đạt mục tiêu
+const DOI=[['Pier',12,9],['Quay',40,22],['Bay',18,13],['Dock',3,1]];
+const thuyen=(s,m='#E8B04A')=>`<g><path d="M-34 0H34L22 22H-22Z" fill="${s?'#B5523B':'#3C5870'}"/><path d="M0 0V-46" stroke="${s?'#F4DDB4':'#53708A'}" stroke-width="5"/><path d="M4 -44L28 -8H4Z" fill="${s?'#F4DDB4':'#4A667F'}"/>${s?`<circle cy="-50" r="26" fill="#FFD987" opacity=".28"/><circle cy="-50" r="10" fill="#FFE9B0"/>`:`<circle cy="-50" r="7" fill="#22394C"/>`}</g>`;
+function hai_dang(vui=0){return `<svg viewBox="0 0 440 900" aria-hidden="true"><path d="M120 300L80 860H360L320 300Z" fill="#F2E3C8"/><path d="M112 410L104 520H336L328 410ZM96 630L88 740H352L344 630Z" fill="#B5523B"/><path d="M320 300L360 860H270L262 300Z" fill="#0B1E2E" opacity=".22"/><rect x="92" y="262" width="256" height="44" rx="12" fill="#22394C"/><rect x="132" y="130" width="176" height="136" rx="16" fill="#FFD987"/><path d="M116 132Q220 10 324 132Z" fill="#B5523B"/><circle cx="220" cy="46" r="15" fill="#22394C"/>
+${vui?'<path d="M166 190q16-22 32 0M242 190q16-22 32 0" stroke="#22394C" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M194 214q26 32 52 0Z" fill="#22394C"/>':'<circle cx="184" cy="188" r="10" fill="#22394C"/><circle cx="256" cy="188" r="10" fill="#22394C"/><path d="M164 166l34-8M276 166l-34-8M202 232q18-18 36 0" stroke="#22394C" stroke-width="9" fill="none" stroke-linecap="round"/>'}<path d="M190 860v-90q30-40 60 0v90Z" fill="#22394C"/></svg>`}
+</script><script>
+// DOI trong hinh.js: [đội, số người, số người đạt]. Dưới 5 người thì hiện nhưng không xếp hạng.
+$('#hd').innerHTML=hai_dang(1);let c='';const TOI=5;
+T.chon('.o',v=>{c=v;T.loi('#loi');const x=d=>d[2]/d[1],ty=v==='ty',l=[...DOI].sort((a,b)=>ty?((a[1]<TOI)-(b[1]<TOI)||x(a)-x(b)):a[2]-b[2]),f=l[0];
+ $('#kq').textContent=ty?`${f[0]} needs support first: ${f[2]} of ${f[1]} on target.`:`By count, ${f[0]} and ${l[1][0]} look worst. They are also the smallest.`;
+ $('#ds').innerHTML=l.map((d,i)=>`<div class="d ${ty&&!i?'x':''}"><b>${d[0]}, ${d[1]} people</b><strong>${ty?(d[1]<TOI?'too few':Math.round(x(d)*100)+'%'):d[2]}</strong><div class="c" aria-hidden="true">${Array.from({length:d[1]},(_,k)=>`<i class="${k<d[2]?'s':''}"></i>`).join('')}</div><small>${d[2]} of ${d[1]} on target</small></div>`).join('')});
+$('#go').onclick=()=>{if(!T.loi('#loi',!c?'Pick how to compare first.':c==='dem'?'Try “By share” before you decide.':''))return;T.xong('Your teams, side by side.','Every share would come with the number of people behind it.')};
+</script></body></html>

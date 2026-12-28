@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leaf & Ledge: find a plant that likes your room</title>
+<style>/* Phần nền chung của 20 trang: chỉ luật dễ đọc, dễ bấm. Kiểu dáng nằm riêng trong từng trang. */
+@font-face{font-family:BVN;src:url(../f/3f4d46.ttf);font-weight:400}
+@font-face{font-family:BVN;src:url(../f/86f2e0.ttf);font-weight:700}
+@font-face{font-family:BVN;src:url(../f/384876.ttf);font-weight:900}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 BVN,system-ui,sans-serif}
+img,svg,canvas{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button,a.cta,.o{min-height:48px;min-width:48px;cursor:pointer}
+a.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:4px solid var(--vien,#1d4ed8);outline-offset:3px}
+.loi{display:none;font-weight:700}.loi.hien{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style><style>
+:root{--n:#33251C;--k:#FFF4DE;--l:#2B5F45;--g:#A93E29;--vien:#2B5F45}
+body{background:var(--k);color:var(--n)}h1,h2{font-family:Constantia,Georgia,serif;font-weight:700;line-height:1;letter-spacing:-.035em}
+.mo{position:relative;background:var(--l);color:#fff;padding:20px 20px 60px;clip-path:polygon(0 0,100% 0,100% 94%,82% 100%,60% 95%,38% 100%,18% 95%,0 99%)}.mo h1{font-size:clamp(52px,14vw,118px);margin:14px 0 10px;max-width:9ch}.mo p{font-size:18px;max-width:34ch;margin-bottom:18px}.mo svg{position:absolute;right:4px;bottom:26px;width:82px}.cta,#go{background:#FFC65C;color:var(--n);border:0;border-radius:999px 999px 999px 8px;font-weight:900;font-size:20px;padding:15px 28px}
+#demo{padding:14px 18px 30px;max-width:1100px;margin:auto;scroll-margin-top:0}#demo h2{font-size:clamp(34px,9vw,58px);margin-bottom:12px}#ph{border-radius:18px;overflow:hidden;box-shadow:0 10px 24px #33251c45}#ph svg{width:100%;height:320px}
+.hai{display:flex;justify-content:space-between;font-weight:700;margin-top:10px}input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:none}input[type=range]::-webkit-slider-runnable-track{height:18px;border-radius:9px;background:linear-gradient(90deg,#4B5B73,#FFC65C)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:58px;border-radius:8px;background:var(--g);border:4px solid #fff;margin-top:-20px;box-shadow:0 5px 10px #33251c70}
+#kq{background:#fff;border-radius:18px;padding:16px 20px;font-weight:700;font-size:21px;min-height:112px;box-shadow:0 6px 0 #33251c20}#kq small{display:block;font-weight:400;font-size:17px;margin-top:4px}.loi{color:#8f2a16;margin-top:12px}#go{width:100%;margin-top:16px;background:var(--l);color:#fff}
+#xong{margin:0 18px 30px;background:#FFC65C;border-radius:18px;padding:26px}#xong h2{font-size:38px}#xong p{margin-top:8px}#lai{margin-top:12px;border:3px solid var(--n);background:none;border-radius:99px;padding:0 22px;font-weight:700}.sau{padding:6px 20px 36px;max-width:1100px;margin:auto}.sau h2{font-size:32px}.sau p{margin-top:8px;max-width:56ch}footer{padding:20px;font-size:16px;background:var(--n);color:#fff}
+@media(min-width:900px){.mo{padding:44px 8vw 90px}.mo svg{width:330px;right:12vw;bottom:60px}#demo{display:grid;grid-template-columns:1.1fr .9fr;gap:0 44px;align-content:start}#demo h2{grid-column:1/-1}#ph{grid-row:2/7}#ph svg{height:520px}}
+</style></head><body><main><section class="mo"><b>Leaf & Ledge</b><h1>A plant for your light.</h1><p>Dark rental? Tiny window? Set the curtain like your room and meet the plant that will cope.</p><a class="cta" href="#demo">Bring this plant home</a><svg viewBox="-230 -370 460 560" aria-hidden="true" id="cay"></svg></section>
+<section id="demo"><h2>Pull the curtain</h2><div id="ph"></div><div><label class="sr" for="rem">Light in your room at noon</label><input type="range" id="rem" min="0" max="100" step="1" value="92"><div class="hai"><span>Dim</span><span>Sunny</span></div></div><div style="margin-top:14px"><div id="kq" aria-live="polite">Match your room at noon.</div><p class="loi" id="loi"></p><button type="button" id="go">Bring this plant home</button></div></section><section id="xong" hidden></section>
+<section class="sau"><h2>Not sure how bright it is?</h2><p>At noon, hold your hand above the shelf. A sharp shadow means sunny. A soft one means medium. Hardly any shadow means dim.</p></section></main><footer>Leaf & Ledge is a fictional shop. Plants are samples, and care notes are general. Drawn in code by TJ’s studio.</footer>
+<script>// Dùng chung cho 20 trang mẫu. Mọi thứ chạy trong trang: không fetch, không lưu, không gửi đi đâu.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+  chon(sel,cb){const o=$$(sel);o.forEach(b=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')||'false');b.addEventListener('click',()=>{if(b.disabled)return;o.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v,b)})})},
+  an(){const x=$('#xong');if(x)x.hidden=true},   // đổi lựa chọn hoặc có lỗi thì phiếu cũ không còn đúng
+  loi(id,chu){if(chu)T.an();const e=$(id);e.textContent=chu||'';e.classList.toggle('hien',!!chu);if(chu)e.setAttribute('role','alert');return !chu},
+  // Phiếu xác nhận: luôn nói rõ đây là bản thử, không có gì được gửi.
+  xong(tieude,dong){const x=$('#xong');x.hidden=false;x.innerHTML=`<h2 id="xt" tabindex="-1">${tieude}</h2><p id="xd">${dong}</p><p class="ghi">This is a demo. Nothing was sent, saved or booked.</p><button type="button" id="lai">Start over</button>`;
+    $('#lai').onclick=()=>{location.hash='';location.reload()};$('#xt').focus({preventScroll:true});x.scrollIntoView({block:'center'})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='go'&&b.id!=='lai')T.an()},true);document.addEventListener('input',T.an,true);
+</script><script>// N15: giấy cắt nhiều lớp, mỗi lớp có bóng. phong(sáng 0..1, cây 0..2, vui, cây sẵn sàng 0..1)
+const LOP=(d,m,x='')=>`<path d="${d}" fill="${m}" filter="url(#bg)" ${x}/>`,tron=(a,b,x)=>{const h=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)),p=h(a),q=h(b);return `rgb(${p.map((v,i)=>Math.round(v+(q[i]-v)*x)).join()})`};
+const mat=(x,y,vui,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${vui?'<path d="M-46 0q14-18 28 0M18 0q14-18 28 0" stroke="#33251C" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-22 20q22 28 44 0Z" fill="#33251C"/>':'<circle cx="-32" r="8" fill="#33251C"/><circle cx="32" r="8" fill="#33251C"/><path d="M-20 34q20-18 40 0" stroke="#33251C" stroke-width="8" fill="none" stroke-linecap="round"/>'}</g>`;
+const la=(x,y,r,d,w,m)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0C${-w} ${-d*.3} ${-w*.7} ${-d*.8} 0 ${-d}C${w*.7} ${-d*.8} ${w} ${-d*.3} 0 0Z" fill="${m}" filter="url(#bg)"/>`;
+function cay(k,vui=1,rung=0){const c=[()=>[-34,-17,0,15,32].map((r,i)=>la(-40+i*20,0,r+rung*(i-2),[230,300,350,310,220][i],34,['#2F6B4F','#4C8C5E','#2F6B4F','#5BA06A','#3C7A55'][i])).join(''),()=>[-78,-46,-14,18,50,82].map((r,i)=>la(0,0,r+rung*(i-2.5),[190,240,270,265,235,185][i],66,['#4C9A52','#6FB85C','#4C9A52','#82C76A','#5FAE58','#4C9A52'][i])).join(''),()=>[-62,-40,-19,0,20,41,63].map((r,i)=>la(0,0,r+rung*(i-3),[180,220,250,265,250,220,180][i],25,['#6FA88C','#8CC2A0','#6FA88C','#9BD0AE','#79B594','#8CC2A0','#6FA88C'][i])).join('')][k]();return `<g>${c}${LOP('M-120 -10H120L96 180H-96Z','#D9663F')}${LOP('M-134 -34H134V24H-134Z','#E88258')}${mat(0,92,vui)}</g>`}
+function phong(x,k=0,vui=1,co=1,rung=0,cao=1000){const t=tron('#5C6E86','#F6D79A',x),t2=tron('#4B5B73','#F0C47C',x),tr=tron('#9FB4C8','#FFF3C4',x),w=F2(250,40,x);return `<svg viewBox="0 0 800 ${cao}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><filter id="bg" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="5" dy="10" stdDeviation="6" flood-color="#241a30" flood-opacity=".38"/></filter></defs>
+<rect y="${cao-2000}" width="800" height="2000" fill="${t}"/><g transform="translate(0 ${cao-1000})"><path d="M0 -900H60V760H0Z" fill="${t2}"/>${LOP('M190 70H610V560H190Z','#FFF8E8')}<path d="M220 100H580V530H220Z" fill="${tr}"/>${LOP('M220 530V400Q300 330 380 410T580 390V530Z',tron('#5F7F86','#8CC27C',x))}<circle cx="480" cy="${F2(330,190,x)}" r="52" fill="${tron('#C9D6E2','#FFB238',x)}"/><path d="M392 100h16v430h-16Z" fill="#FFF8E8"/>
+<path d="M230 540H570L${F2(560,790,x)} 1000H${F2(300,120,x)}Z" fill="#FFF1B8" opacity="${(.06+x*.5).toFixed(2)}"/>${LOP(`M160 40H${160+w}Q${140+w} 300 ${166+w} 610H160Z`,'#C2503A')}${LOP(`M640 40H${640-w}Q${660-w} 300 ${634-w} 610H640Z`,'#C2503A')}${LOP('M130 24H670V58H130Z','#7A4A2E')}
+${LOP('M-20 850H820V1020H-20Z',tron('#6B5648','#B5764A',x))}${LOP('M-20 820H820V872H-20Z',tron('#85705F','#D2935F',x))}<g transform="translate(400 ${F2(1250,652,co)})">${cay(k,vui,rung)}</g></g></svg>`}
+const F2=(a,b,x)=>a+(b-a)*x;
+</script><script>
+$('#cay').innerHTML=cay(1,1);const C=[['Snake plant','Puts up with low light. Water it only when the soil is dry.'],['Pothos','Happy a few steps back from the window. Trails down a shelf.'],['Aloe','Wants the sunny ledge. Forget to water it now and then.']];let da=false;const k=()=>{const v=+$('#rem').value;return v<=35?0:v<=70?1:2};
+const ve=()=>{const v=+$('#rem').value;$('#ph').innerHTML=phong(v/100,k(),1,1,0,900);if(da)$('#kq').innerHTML=`${C[k()][0]} fits this room.<small>${C[k()][1]}</small>`};ve();
+$('#rem').oninput=()=>{da=true;T.loi('#loi');ve()};$('#go').onclick=()=>{if(!T.loi('#loi',da?'':'Pull the curtain to match your room first.'))return;T.xong(`Your pick: ${C[k()][0]}.`,`We would send it with a note for a ${['dim','medium','sunny'][k()]} room.`)};
+</script></body></html>

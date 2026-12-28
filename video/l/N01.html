@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kerb & Lace: check your size, hold your pair</title>
+<style>/* Phần nền chung của 20 trang: chỉ luật dễ đọc, dễ bấm. Kiểu dáng nằm riêng trong từng trang. */
+@font-face{font-family:BVN;src:url(../f/3f4d46.ttf);font-weight:400}
+@font-face{font-family:BVN;src:url(../f/86f2e0.ttf);font-weight:700}
+@font-face{font-family:BVN;src:url(../f/384876.ttf);font-weight:900}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 BVN,system-ui,sans-serif}
+img,svg,canvas{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button,a.cta,.o{min-height:48px;min-width:48px;cursor:pointer}
+a.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:4px solid var(--vien,#1d4ed8);outline-offset:3px}
+.loi{display:none;font-weight:700}.loi.hien{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style><style>
+:root{--cam:#FF4B1F;--den:#141414;--kem:#ECE7DB;--vien:#2F55E8}
+body{background:var(--kem);color:var(--den)}
+h1,h2,.so{font-family:Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.005em}
+.dau{display:flex;justify-content:space-between;align-items:center;background:var(--den);color:#fff;padding:12px 20px;font-weight:700}.dau b{font:400 26px Impact;letter-spacing:.03em}
+.mo{position:relative;background:var(--cam);padding:22px 20px 26px;overflow:hidden;background-image:radial-gradient(#14141429 22%,transparent 24%);background-size:13px 13px}
+.mo h1{font-size:clamp(52px,15vw,120px)}.mo h1 span{background:var(--den);color:#fff;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mo p{margin:14px 0 18px;font-weight:700;background:var(--kem);padding:10px 14px;max-width:34em}
+.giay{width:min(108%,760px);margin:0 -4% -8px;transform:rotate(-9deg);filter:drop-shadow(7px 0 0 #fff) drop-shadow(-7px 0 0 #fff) drop-shadow(0 7px 0 #fff) drop-shadow(0 -7px 0 #fff) drop-shadow(10px 12px 0 #14141455)}
+.cta,#go{background:var(--den);color:#fff;font:700 21px BVN;border:0;padding:16px 26px;width:100%;box-shadow:7px 7px 0 #fff}
+#demo{padding:34px 20px;scroll-margin-top:10px}#demo h2{font-size:46px}.nhan{font-weight:700;margin:22px 0 10px}
+.co{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.o{background:#fff;border:3px solid var(--den);font-weight:700;position:relative;padding:10px 4px;line-height:1.1}
+.co .o{height:84px;font:400 38px Impact}.co small{display:block;font:700 16px BVN}.o[aria-pressed=true]{background:var(--den);color:#fff;transform:rotate(-2deg);box-shadow:5px 5px 0 var(--cam)}.o[disabled]{background:#d8d2c4;color:#5b574e;text-decoration:line-through;cursor:not-allowed}
+.gio{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+#kq{margin:20px 0;background:#fff;border:3px dashed var(--den);padding:16px;font-weight:700;min-height:86px;display:flex;align-items:center;font-size:20px}#kq.co-hang{background:#8FD0F5;border-style:solid}
+.loi{color:#a31500;margin:8px 0}
+#xong{margin:0 20px 34px;background:var(--den);color:#fff;padding:26px;transform:rotate(-1deg)}#xong h2{font-size:44px;color:#ff8a66}#xong p{margin-top:10px;font-weight:700}#xong .ghi{font-weight:400}#lai{margin-top:14px;background:#fff;color:#141414;border:0;padding:0 20px;font-weight:700}
+.buoc{background:var(--den);color:#fff;padding:30px 20px}.buoc h2{font-size:38px}.buoc ol{padding:0;list-style:none;display:grid;gap:14px;margin-top:16px}.buoc li{border-top:3px solid var(--cam);padding-top:10px}
+footer{padding:22px 20px;font-size:16px}
+@media(min-width:900px){.mo{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;align-items:center;padding:40px 6vw}.mo .giay{grid-column:2;grid-row:1/4;width:112%}.mo .cta{width:max-content}.khu{display:grid;grid-template-columns:1.2fr .8fr;gap:0 5vw;padding:30px 6vw;align-items:start}.khu .buoc{margin-top:34px}.buoc ol{gap:20px}}
+</style></head><body>
+<div class="dau"><b>KERB &amp; LACE</b><span>Sample shop</span></div>
+<main><section class="mo"><h1>Your size, <span>held.</span></h1><div class="giay" data-h="giay"></div>
+<p>A local sneaker shop. See if your size is on the shelf, then hold a pair before you leave home.</p><a class="cta" href="#demo">Hold my pair</a></section>
+<div class="khu"><section id="demo"><h2>The Curbside Low</h2><p>Tap your US size to see the shelf.</p>
+<div class="nhan" id="n1">My size</div><div class="co" role="group" aria-labelledby="n1" id="co"></div>
+<div id="kq" aria-live="polite">Tap a size. The shelf count shows here.</div>
+<div class="nhan" id="n2">I can come by</div><div class="gio" role="group" aria-labelledby="n2"><button type="button" class="o g" id="t1" data-v="today until 8 PM">Today,<br>until 8 PM</button><button type="button" class="o g" id="t2" data-v="tomorrow until noon">Tomorrow,<br>until noon</button></div>
+<label class="nhan" for="ten" style="display:block">Name on the box</label><input id="ten" autocomplete="off" maxlength="18" style="width:100%;height:56px;border:3px solid #141414;background:#fff;padding:0 14px;font-weight:700"><p class="loi" id="loi"></p><button type="button" id="go" style="margin-top:22px">Hold my pair</button></section>
+<aside class="buoc"><h2>What happens next</h2><ol><li>We take the pair off the shelf and write your name on the box.</li><li>You try it on at the counter.</li><li>Not right? Leave it. You only pay if you keep it.</li></ol></aside></div>
+<section id="xong" hidden></section></main>
+<footer>Kerb &amp; Lace is a fictional shop. Stock counts are sample data. Drawn in code by TJ’s studio.</footer>
+<script>// Dùng chung cho 20 trang mẫu. Mọi thứ chạy trong trang: không fetch, không lưu, không gửi đi đâu.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+  chon(sel,cb){const o=$$(sel);o.forEach(b=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')||'false');b.addEventListener('click',()=>{if(b.disabled)return;o.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v,b)})})},
+  an(){const x=$('#xong');if(x)x.hidden=true},   // đổi lựa chọn hoặc có lỗi thì phiếu cũ không còn đúng
+  loi(id,chu){if(chu)T.an();const e=$(id);e.textContent=chu||'';e.classList.toggle('hien',!!chu);if(chu)e.setAttribute('role','alert');return !chu},
+  // Phiếu xác nhận: luôn nói rõ đây là bản thử, không có gì được gửi.
+  xong(tieude,dong){const x=$('#xong');x.hidden=false;x.innerHTML=`<h2 id="xt" tabindex="-1">${tieude}</h2><p id="xd">${dong}</p><p class="ghi">This is a demo. Nothing was sent, saved or booked.</p><button type="button" id="lai">Start over</button>`;
+    $('#lai').onclick=()=>{location.hash='';location.reload()};$('#xt').focus({preventScroll:true});x.scrollIntoView({block:'center'})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='go'&&b.id!=='lai')T.an()},true);document.addEventListener('input',T.an,true);
+</script><script>// Hình cắt dán của N01, vẽ tay bằng SVG. Trang và phim dùng chung.
+const H={
+giay:`<svg viewBox="0 0 820 460" aria-hidden="true"><g stroke="#141414" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M58 352Q46 404 92 420L700 420Q766 418 762 366L758 340L66 336Z" fill="#fff"/><path d="M60 372Q160 384 300 378T760 374L758 396Q750 420 700 420L92 420Q56 410 60 372Z" fill="#FF4B1F"/>
+<path d="M96 420v-14M150 420v-14M204 420v-14M258 420v-14M312 420v-14M366 420v-14M420 420v-14M474 420v-14M528 420v-14M582 420v-14M636 420v-14M690 418v-14" stroke-width="6"/>
+<path d="M84 346C72 270 80 196 96 128C102 100 134 98 150 118C176 152 222 158 256 124L292 92C314 74 342 84 352 108C384 184 462 236 572 256C680 276 756 292 758 346Z" fill="#F4EFE4"/>
+<path d="M572 256C680 276 756 292 758 346L556 346C590 316 592 286 572 256Z" fill="#8FD0F5"/>
+<path d="M84 346C74 280 80 222 90 158C146 178 182 250 190 346Z" fill="#8FD0F5"/>
+<path d="M256 124L292 92C314 74 342 84 352 108C384 184 462 236 572 256L528 304C420 288 318 232 268 166Z" fill="#FF4B1F"/>
+<path d="M208 346C214 300 232 262 262 240L300 288L344 250L384 306L432 292L470 346Z" fill="#141414"/>
+<path d="M306 150l58-44M336 184l56-46M372 214l54-46M412 240l50-44M456 262l44-42" stroke="#fff" stroke-width="17"/><path d="M306 150l58-44M336 184l56-46M372 214l54-46M412 240l50-44M456 262l44-42" stroke-width="3" stroke-dasharray="1 9"/>
+<path d="M100 150C130 178 214 190 262 150" fill="none" stroke-width="6"/><path d="M604 300h.1M632 306h.1M660 313h.1M620 326h.1M650 332h.1" stroke-width="10"/></g></svg>`,
+nguoi:`<svg viewBox="0 0 640 1050" aria-hidden="true"><g stroke="#141414" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 1060C46 720 78 590 190 536L430 536C548 590 576 720 566 1060Z" fill="#2F55E8"/><path d="M168 560C160 470 460 470 452 560C446 640 176 640 168 560Z" fill="#2446C4"/>
+<path d="M262 430h98v112q-49 52-98 0Z" fill="#8A5330"/><path d="M206 250C206 190 414 190 414 250L410 372C404 486 218 486 210 372Z" fill="#A9683F"/><path d="M206 322c-34-10-34 60 6 56M414 322c34-10 34 60-6 56" fill="#A9683F"/>
+<path d="M214 392C226 500 396 500 406 392C392 430 366 424 350 414L272 414C254 424 228 430 214 392Z" fill="#141414" stroke-width="4"/>
+<path d="M196 252C196 96 424 96 424 252Z" fill="#FF4B1F"/><path d="M126 276C176 214 444 214 494 276C436 316 184 316 126 276Z" fill="#FF4B1F"/><path d="M196 236C250 214 370 214 424 236" fill="none" stroke="#fff" stroke-width="12"/>
+<ellipse cx="266" cy="350" rx="22" ry="20" fill="#fff"/><ellipse cx="354" cy="350" rx="22" ry="20" fill="#fff"/><g class="con"><circle cx="266" cy="354" r="7" fill="#141414"/><circle cx="354" cy="354" r="7" fill="#141414"/></g>
+<path d="M308 354q-14 32 6 34" fill="none"/>
+<g class="buon"><path d="M240 326l44-12M380 326l-44-12" stroke-width="11"/><path d="M286 440q26-22 52 0" fill="none" stroke="#fff" stroke-width="9"/></g>
+<g class="vui"><path d="M240 318q22-18 44 0M336 318q22-18 44 0" fill="none" stroke-width="11"/><path d="M272 422q40 44 80 0Z" fill="#fff"/></g>
+<path d="M250 610v90M374 610v90" stroke="#fff" stroke-width="10"/><path d="M196 800h230l-24 130H220Z" fill="#2446C4"/></g></svg>`,
+hop:`<svg viewBox="0 0 700 380" aria-hidden="true"><g stroke="#141414" stroke-width="8" stroke-linejoin="round"><path d="M40 120h620v240H40Z" fill="#FF4B1F"/><path d="M40 120h620l-34-76H74Z" fill="#141414"/><path d="M86 118q80-52 150-8t150-4t150 0t84 10Z" fill="#fff"/><path d="M452 178h176v150H452Z" fill="#fff"/></g><text x="72" y="286" font-family="Impact" font-size="74" fill="#fff">KERB &amp; LACE</text></svg>`
+};
+document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=H[e.dataset.h]);
+</script><script>
+const KHO={'8':4,'9':2,'10':0,'11':1,'12':3,'13':0};let co='',gio='';
+$('#co').innerHTML=Object.entries(KHO).map(([s,n])=>`<button type="button" class="o s" id="s${s}" data-v="${s}" ${n?'':'disabled'}>${s}<small>${n?n+' left':'Sold out'}</small></button>`).join('');
+T.chon('.s',v=>{co=v;const n=KHO[v];$('#kq').textContent=`${n} ${n>1?'pairs':'pair'} left in size ${v}.`;$('#kq').className='co-hang';T.loi('#loi')});
+T.chon('.g',v=>{gio=v;T.loi('#loi')});
+$('#go').onclick=()=>{if(!T.loi('#loi',!co?'Tap your size first.':!gio?'Tell us when you can come by.':!$('#ten').value.trim()?'Whose name goes on the box?':''))return;const ten=$('#ten').value.trim().replace(/[<&]/g,'');T.xong('Pair held.',`${ten}: Curbside Low, size ${co}, ${gio}.`)};
+</script></body></html>

@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tally Bridge: find the line that breaks your bonus total</title>
+<style>/* Phần nền chung của 20 trang: chỉ luật dễ đọc, dễ bấm. Kiểu dáng nằm riêng trong từng trang. */
+@font-face{font-family:BVN;src:url(../f/3f4d46.ttf);font-weight:400}
+@font-face{font-family:BVN;src:url(../f/86f2e0.ttf);font-weight:700}
+@font-face{font-family:BVN;src:url(../f/384876.ttf);font-weight:900}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 BVN,system-ui,sans-serif}
+img,svg,canvas{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button,a.cta,.o{min-height:48px;min-width:48px;cursor:pointer}
+a.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:4px solid var(--vien,#1d4ed8);outline-offset:3px}
+.loi{display:none;font-weight:700}.loi.hien{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style><style>
+:root{--dem:#0D1724;--tam:#16263A;--ke:#2C425B;--am:#FFB454;--sang:#F4EFE6;--mo:#A9BCCB;--vien:#FFB454}
+body{background:var(--dem);color:var(--sang)}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em}
+header{display:flex;justify-content:space-between;padding:20px 6vw;color:var(--mo)}header b{color:var(--sang);font:700 20px BVN}
+.mo{padding:26px 6vw 40px;position:relative}.mo h1{font-size:clamp(42px,6.2vw,84px);max-width:13ch}.mo p{color:var(--mo);max-width:46ch;margin:18px 0 26px;font-size:18px}
+.cta,#go{background:var(--am);color:#1b1206;border:0;border-radius:6px;font-weight:700;font-size:19px;padding:15px 26px}
+.lech{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px;max-width:560px}.lech div{background:var(--tam);padding:16px 18px;border-top:4px solid var(--ke)}.lech div+div{border-color:var(--am)}.lech strong{display:block;font:400 38px Georgia,serif}.lech span{color:var(--mo);font-size:16px}
+#demo{background:var(--tam);padding:40px 6vw;scroll-margin-top:0}#demo h2{font-size:clamp(32px,3.6vw,48px)}#demo>p{color:var(--mo);margin:8px 0 20px}
+.thang{display:flex;gap:10px;flex-wrap:wrap}.o{background:transparent;border:2px solid #7d93a6;border-radius:6px;padding:8px 18px;font-weight:700}.o[aria-pressed=true]{background:var(--sang);color:var(--dem);border-color:var(--sang)}
+#kq{font:400 26px/1.25 Georgia,serif;margin:22px 0 14px;min-height:34px}
+.bang{border-top:2px solid var(--ke)}.d{display:grid;grid-template-columns:1.1fr 1fr 1fr 24px;gap:8px;align-items:center;width:100%;padding:11px 10px;border:0;border-bottom:1px solid var(--ke);background:none;text-align:left;font-variant-numeric:tabular-nums;color:var(--mo)}.d span:nth-child(2),.d span:nth-child(3){text-align:right}
+.d.dau{color:var(--mo);font-weight:700}.d.tong{color:var(--sang);font-weight:700;border-bottom:2px solid var(--ke)}button.d{background:#4a3414;color:#ffe3b3;font-weight:700;border-left:6px solid var(--am);min-height:56px;cursor:pointer}
+.vi{background:#0D1724;border-left:6px solid var(--am);padding:16px 18px;color:var(--sang)}.vi b{color:var(--am)}
+.hoi{margin:28px 0 10px;font-weight:700}.loi{color:#ffb9a3;margin:10px 0}#go{margin-top:18px}
+#xong{margin:0 6vw 40px;padding:26px;border:2px solid var(--am);border-radius:6px;margin-top:30px}#xong h2{font-size:34px}#xong p{margin-top:10px}#lai{margin-top:14px;background:none;border:2px solid #7d93a6;border-radius:6px;padding:0 18px}
+.sau{padding:44px 6vw}.sau h2{font-size:34px}.sau p{color:var(--mo);max-width:60ch;margin-top:12px}footer{padding:22px 6vw 36px;color:var(--mo);font-size:16px}
+@media(min-width:900px){.mo{display:grid;grid-template-columns:1.15fr .85fr;gap:0 5vw;align-items:end;padding-bottom:56px}.mo .lech{grid-column:2;grid-row:1/4;grid-template-columns:1fr}.mo .cta{width:max-content}.lech strong{font-size:60px}#demo{display:grid;grid-template-columns:.8fr 1.2fr;gap:0 5vw}#demo .phai{grid-column:2;grid-row:1/9}}
+</style></head><body>
+<header><b>Tally Bridge</b><span>Sample data</span></header>
+<main><section class="mo"><h1>Two bonus lists. One of them is wrong.</h1><p>We match your payroll list with your sales list, for people who close bonuses at month end. The lines that disagree light up.</p><a class="cta" href="#demo">Check my bonus lists</a>
+<div class="lech"><div><span>Payroll says, November</span><strong>$18,400</strong></div><div><span>Sales says, November</span><strong>$18,150</strong></div></div></section>
+<section id="demo"><h2>Try it on a sample team</h2><p>Pick a month, then open the line that stands out.</p>
+<div class="thang" role="group" aria-label="Month"><button type="button" class="o m" id="m9" data-v="September">September</button><button type="button" class="o m" id="m10" data-v="October">October</button><button type="button" class="o m" id="m11" data-v="November">November</button></div>
+<div class="phai"><div id="kq" aria-live="polite">Pick a month to compare the lists.</div><div class="bang" id="bang"></div></div>
+<div><p class="hoi" id="h1">Where do your lists live today?</p><div class="thang" role="group" aria-labelledby="h1"><button type="button" class="o n" id="e1" data-v="Excel">Excel</button><button type="button" class="o n" id="e2" data-v="Google Sheets">Google Sheets</button><button type="button" class="o n" id="e3" data-v="paper">Paper</button></div>
+<p class="loi" id="loi"></p><button type="button" id="go">Check my bonus lists</button></div></section>
+<section id="xong" hidden></section>
+<section class="sau"><h2>What you keep</h2><p>Your two lists stay where they are. You get a third page that shows each gap, both numbers side by side, and the note that explains it. A person still decides which number is right.</p></section></main>
+<footer>Tally Bridge is a fictional service. Names and amounts are sample data. Built by TJ’s studio.</footer>
+<script>// Dùng chung cho 20 trang mẫu. Mọi thứ chạy trong trang: không fetch, không lưu, không gửi đi đâu.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+  chon(sel,cb){const o=$$(sel);o.forEach(b=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')||'false');b.addEventListener('click',()=>{if(b.disabled)return;o.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v,b)})})},
+  an(){const x=$('#xong');if(x)x.hidden=true},   // đổi lựa chọn hoặc có lỗi thì phiếu cũ không còn đúng
+  loi(id,chu){if(chu)T.an();const e=$(id);e.textContent=chu||'';e.classList.toggle('hien',!!chu);if(chu)e.setAttribute('role','alert');return !chu},
+  // Phiếu xác nhận: luôn nói rõ đây là bản thử, không có gì được gửi.
+  xong(tieude,dong){const x=$('#xong');x.hidden=false;x.innerHTML=`<h2 id="xt" tabindex="-1">${tieude}</h2><p id="xd">${dong}</p><p class="ghi">This is a demo. Nothing was sent, saved or booked.</p><button type="button" id="lai">Start over</button>`;
+    $('#lai').onclick=()=>{location.hash='';location.reload()};$('#xt').focus({preventScroll:true});x.scrollIntoView({block:'center'})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='go'&&b.id!=='lai')T.an()},true);document.addEventListener('input',T.an,true);
+</script><script>
+// Một nguồn số duy nhất: tổng, số dòng lệch đều tính từ đây. [tên, danh sách lương, danh sách bán hàng, lý do]
+const S={September:[['Ana',3000,3000],['Bo',2500,2500],['Cleo',2300,2300],['Dax',2900,2900],['Eli',2400,2400],['Fay',2000,2000],['Gus',1900,1900]],
+October:[['Ana',3100,3100],['Bo',2600,2700,'A $100 top-up was agreed on October 24. It never reached payroll.'],['Cleo',2350,2350],['Dax',3000,3000],['Eli',2550,2550],['Fay',2050,0,'Fay moved teams on October 1. Sales left Fay off the list.'],['Gus',2000,2000]],
+November:[['Ana',3200,3200],['Bo',2850,2850],['Cleo',2400,2150,'Order S-118 came back on November 28. Sales took it out. Payroll did not.'],['Dax',3100,3100],['Eli',2650,2650],['Fay',2100,2100],['Gus',2100,2100]]};
+const tien=n=>'$'+n.toLocaleString('en-US');let th='',noi='';
+T.chon('.m',v=>{th=v;T.loi('#loi');const d=S[v],l=d.filter(r=>r[1]!==r[2]),k=d.length-l.length,t=i=>d.reduce((a,r)=>a+r[i],0);
+ $('#kq').textContent=l.length?`${l.length} ${l.length>1?'lines':'line'} to check. The other ${k} match.`:`All ${k} lines match. Nothing to fix.`;
+ $('#bang').innerHTML=`<div class="d dau"><span>Name</span><span>Payroll</span><span>Sales</span></div>`+d.map((r,i)=>r[1]===r[2]?`<div class="d"><span>${r[0]}</span><span>${tien(r[1])}</span><span>${tien(r[2])}</span></div>`:`<button type="button" class="d" id="r${i}" aria-expanded="false" aria-controls="v${i}"><span>${r[0]}</span><span>${tien(r[1])}</span><span>${tien(r[2])}</span><span aria-hidden="true">+</span></button><div class="vi" id="v${i}" hidden><b>Gap ${tien(Math.abs(r[1]-r[2]))}.</b> ${r[3]}</div>`).join('')+`<div class="d tong"><span>Total</span><span>${tien(t(1))}</span><span>${tien(t(2))}</span></div>`;
+ $$('button.d').forEach(b=>b.onclick=()=>{const v=$('#'+b.getAttribute('aria-controls'));v.hidden=!v.hidden;b.setAttribute('aria-expanded',!v.hidden);b.lastElementChild.textContent=v.hidden?'+':'–'})});
+T.chon('.n',v=>{noi=v;T.loi('#loi')});
+$('#go').onclick=()=>{if(!T.loi('#loi',!th?'Pick a month first.':!noi?'Tell us where your lists live.':''))return;T.xong('Your check is ready to start.',`We would match your ${th} lists from ${noi} the same way.`)};
+</script></body></html>

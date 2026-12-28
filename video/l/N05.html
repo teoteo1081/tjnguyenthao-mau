@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sunfold Roasters: fix a bitter cup</title>
+<style>/* Phần nền chung của 20 trang: chỉ luật dễ đọc, dễ bấm. Kiểu dáng nằm riêng trong từng trang. */
+@font-face{font-family:BVN;src:url(../f/3f4d46.ttf);font-weight:400}
+@font-face{font-family:BVN;src:url(../f/86f2e0.ttf);font-weight:700}
+@font-face{font-family:BVN;src:url(../f/384876.ttf);font-weight:900}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 BVN,system-ui,sans-serif}
+img,svg,canvas{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button,a.cta,.o{min-height:48px;min-width:48px;cursor:pointer}
+a.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:4px solid var(--vien,#1d4ed8);outline-offset:3px}
+.loi{display:none;font-weight:700}.loi.hien{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style><style>
+:root{--nau:#4A2515;--cam:#D9541E;--vang:#E9A820;--kem:#F6E7C8;--xanh:#1F5F5A;--vien:#1F5F5A}
+body{background:var(--kem);color:var(--nau)}h1,h2{font-family:"Bookman Old Style",Bookman,serif;font-weight:700;letter-spacing:-.04em;line-height:1}
+.mo{background:repeating-conic-gradient(from 0deg at 50% 100%,#E9A820 0 9deg,#EFB63E 9deg 18deg);padding:22px 22px 0;text-align:center;overflow:hidden;border-bottom:16px solid var(--nau)}
+.ten{font:700 19px "Century Gothic",sans-serif}.mo h1{font-size:clamp(50px,13vw,104px);margin:18px auto 14px;max-width:9ch}.mo p{max-width:32ch;margin:0 auto 18px;font-weight:700;font-size:18px}
+.cta,#go{background:var(--nau);color:var(--kem);border:0;border-radius:99px;font:700 20px BVN;padding:16px 32px}.canh{display:flex;justify-content:center;align-items:flex-end;gap:0;margin-top:22px}.canh>div:first-child{width:170px}.canh>div:last-child{width:250px;margin-left:-20px}
+#demo{padding:42px 22px;max-width:760px;margin:auto;scroll-margin-top:0}#demo h2{font-size:clamp(38px,9vw,60px)}#demo p{margin-top:8px}
+.pha{display:flex;gap:10px;margin:20px 0}.o{flex:1;border:3px solid var(--nau);border-radius:99px;background:none;font-weight:700}.o[aria-pressed=true]{background:var(--xanh);border-color:var(--xanh);color:#fff}
+.khung{background:#FFF6E0;border-radius:26px;padding:16px 0 0;overflow:hidden;border:3px solid var(--nau)}.truc{display:flex;justify-content:space-between;padding:4px 20px 14px;font-weight:700}
+label{display:block;font-weight:700;margin-top:22px}input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:none;margin:0}input[type=range]::-webkit-slider-runnable-track{height:18px;border-radius:9px;background:linear-gradient(90deg,#4A2515,#D9541E,#E9A820,#F4D06B);border:3px solid var(--nau)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:48px;border-radius:50%;background:var(--cam);border:4px solid var(--nau);margin-top:-18px;cursor:grab}
+.hai{display:flex;justify-content:space-between}
+#kq{background:var(--nau);color:var(--kem);border-radius:26px;padding:20px 22px;margin:20px 0 6px;min-height:104px;font:700 25px/1.25 "Bookman Old Style",serif}#kq small{display:block;font:400 17px/1.4 BVN;margin-top:6px}
+.loi{color:#9c2607;margin:10px 0}#go{width:100%;margin-top:14px;background:var(--xanh);color:#fff}
+#xong{margin:0 22px 40px;padding:28px;background:var(--vang);border-radius:26px;text-align:center}#xong h2{font-size:38px}#xong p{margin-top:10px}#lai{margin-top:14px;border-radius:99px;border:3px solid var(--nau);background:none;padding:0 24px;font-weight:700}
+.them{background:var(--xanh);color:#fff;padding:40px 22px;text-align:center}.them h2{font-size:38px}.them p{max-width:44ch;margin:14px auto 0}footer{padding:22px;font-size:16px;text-align:center}
+@media(min-width:900px){.mo{display:grid;grid-template-columns:1.1fr .9fr;text-align:left;padding:30px 7vw 0;align-items:end;gap:0 40px}.mo .chu{padding-bottom:50px}.mo h1,.mo p{margin-left:0}.canh>div:first-child{width:220px}.canh>div:last-child{width:360px}}
+</style></head><body><main>
+<section class="mo"><div class="chu"><span class="ten">Sunfold Roasters</span><h1>Good beans. Better cup.</h1><p>We roast coffee and help you brew it at home. If your cup tastes bitter, start with the grind.</p><a class="cta" href="#demo">Save my brew card</a></div><div class="canh"><div data-h="tui"></div><div data-h="nguoi" id="ong"></div></div></section>
+<section id="demo"><h2>Bend the flavor</h2><p>Pick how you brew, then slide the grind until the hump sits on “sweet”.</p>
+<div class="pha" role="group" aria-label="How I brew"><button type="button" class="o b" id="b1" data-v="Pour-over">Pour-over</button><button type="button" class="o b" id="b2" data-v="French press">French press</button></div>
+<div class="khung"><svg id="vi" viewBox="0 0 800 480" role="img" aria-label="Flavor curve"></svg><div class="truc"><span>Sour</span><span>Sweet</span><span>Bitter</span></div></div>
+<label for="xay">My grind</label><input type="range" id="xay" min="1" max="7" step="1" value="2"><div class="hai"><span>Fine</span><span>Coarse</span></div>
+<div id="kq" aria-live="polite">Pick a brewer first.</div><p class="loi" id="loi"></p><button type="button" id="go">Save my brew card</button></section>
+<section id="xong" hidden></section>
+<section class="them"><h2>Why the grind?</h2><p>Fine coffee gives up its flavor fast, and the bitter part comes last. A coarser grind slows that down. Change one thing at a time and taste again.</p></section></main>
+<footer>Sunfold Roasters is a fictional brand. The brew guide is a sample, not lab data. Drawn in code by TJ’s studio.</footer>
+<script>// Dùng chung cho 20 trang mẫu. Mọi thứ chạy trong trang: không fetch, không lưu, không gửi đi đâu.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+  chon(sel,cb){const o=$$(sel);o.forEach(b=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')||'false');b.addEventListener('click',()=>{if(b.disabled)return;o.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v,b)})})},
+  an(){const x=$('#xong');if(x)x.hidden=true},   // đổi lựa chọn hoặc có lỗi thì phiếu cũ không còn đúng
+  loi(id,chu){if(chu)T.an();const e=$(id);e.textContent=chu||'';e.classList.toggle('hien',!!chu);if(chu)e.setAttribute('role','alert');return !chu},
+  // Phiếu xác nhận: luôn nói rõ đây là bản thử, không có gì được gửi.
+  xong(tieude,dong){const x=$('#xong');x.hidden=false;x.innerHTML=`<h2 id="xt" tabindex="-1">${tieude}</h2><p id="xd">${dong}</p><p class="ghi">This is a demo. Nothing was sent, saved or booked.</p><button type="button" id="lai">Start over</button>`;
+    $('#lai').onclick=()=>{location.hash='';location.reload()};$('#xt').focus({preventScroll:true});x.scrollIntoView({block:'center'})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='go'&&b.id!=='lai')T.an()},true);document.addEventListener('input',T.an,true);
+</script><script>// N05: kiểu áp phích thập niên 70. Đường hương vị: đỉnh nằm bên phải là đắng, giữa là ngọt, trái là chua.
+const MAU5=['#4A2515','#B23A14','#D9541E','#E9A820','#F4D06B'];
+function vi(dinh,cao=1){let o='';for(let j=0;j<5;j++){const p=[];for(let x=0;x<=800;x+=20){const u=(x-dinh*800)/150,y=330-cao*(210-j*8)*Math.exp(-u*u)-18*Math.sin(x/120+j*.35)-j*-30;p.push(x+' '+y.toFixed(1))}o+=`<path d="M${p.join('L')}" fill="none" stroke="${MAU5[j]}" stroke-width="31"/>`}return o}
+const H={
+nguoi:`<svg viewBox="0 0 760 1200" aria-hidden="true"><path d="M150 330C120 60 640 60 610 330C640 560 660 760 610 900L150 900C100 760 120 560 150 330Z" fill="#6B3418"/>
+<path d="M60 1300C70 800 160 720 290 690L470 690C600 720 690 800 700 1300Z" fill="#2F7F79"/><path d="M300 690q80 120 160 0l30 12q-110 176-220 0Z" fill="#F6E7C8"/><path d="M320 570h120v130q-60 60-120 0Z" fill="#C98352"/>
+<path d="M236 330C236 210 524 210 524 330L516 470C500 640 260 640 244 470Z" fill="#E5A06B"/><path d="M226 340C220 180 330 150 380 150C430 150 540 180 534 340C500 250 440 220 380 214C320 220 260 250 226 340Z" fill="#6B3418"/>
+<path d="M214 292C300 236 460 236 546 292L542 340C460 288 300 288 218 340Z" fill="#D9541E"/><g fill="#F4D06B"><circle cx="280" cy="292" r="12"/><circle cx="346" cy="276" r="12"/><circle cx="414" cy="276" r="12"/><circle cx="480" cy="292" r="12"/></g>
+<g stroke="#4A2515" stroke-width="12"><circle cx="310" cy="402" r="56" fill="#E9A820"/><circle cx="450" cy="402" r="56" fill="#E9A820"/><path d="M366 396q14-12 28 0" fill="none"/></g>
+<g class="nhan" stroke="#4A2515" stroke-width="12" stroke-linecap="round" fill="none"><path d="M284 390l48 24M284 418l48-24M476 390l-48 24M476 418l-48-24"/></g>
+<g class="mo"><g stroke="#4A2515" stroke-width="12" stroke-linecap="round" fill="none"><path d="M286 408q24-28 48 0M426 408q24-28 48 0"/></g></g>
+<path d="M380 430q-22 44 6 52" fill="none" stroke="#B5703F" stroke-width="10" stroke-linecap="round"/>
+<path d="M290 520q46-44 90-12q44-32 90 12q-44 22-90 4q-46 18-90-4Z" fill="#6B3418"/>
+<g class="buon"><path d="M330 566q50-34 100 0" fill="none" stroke="#4A2515" stroke-width="13" stroke-linecap="round"/><path d="M372 554q34-10 38 10q4 50-20 50t-20-46Z" fill="#D9541E"/></g>
+<g class="vui"><path d="M320 546q60 70 120 0Z" fill="#fff" stroke="#4A2515" stroke-width="9" stroke-linejoin="round"/></g></svg>`,
+coc:`<svg viewBox="0 0 420 340" aria-hidden="true"><path d="M50 60h270v130q0 120-135 120t-135-120Z" fill="#F6E7C8"/><path d="M50 118h270v34H50Z" fill="#D9541E"/><path d="M50 166h270v28H50Z" fill="#E9A820"/><path d="M320 96q80 0 74 66t-92 62" fill="none" stroke="#F6E7C8" stroke-width="28"/><ellipse cx="185" cy="60" rx="135" ry="30" fill="#4A2515"/><ellipse cx="185" cy="56" rx="112" ry="20" fill="#7A3E1D"/></svg>`,
+tui:`<svg viewBox="0 0 420 560" aria-hidden="true"><path d="M40 80L70 30H350L380 80V530H40Z" fill="#4A2515"/><path d="M40 80H380V116H40Z" fill="#2F1509"/><circle cx="210" cy="300" r="128" fill="#E9A820"/><circle cx="210" cy="300" r="96" fill="#D9541E"/><circle cx="210" cy="300" r="62" fill="#F6E7C8"/><path d="M40 330H380V530H40Z" fill="#4A2515"/><path d="M40 352q85-40 170 0t170 0v26q-85 40-170 0t-170 0Z" fill="#F4D06B"/><text x="210" y="462" text-anchor="middle" font-family="Bookman Old Style" font-weight="700" font-size="62" fill="#F6E7C8">Sunfold</text><text x="210" y="502" text-anchor="middle" font-family="Century Gothic" font-weight="700" font-size="24" fill="#F4D06B">HOUSE BEANS</text></svg>`
+};
+document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=H[e.dataset.h]);
+</script><script>
+$('#ong').querySelector('.nhan').remove();$('#ong').querySelector('.buon').remove();
+const XAY=['','Extra fine','Fine','Medium-fine','Medium','Medium-coarse','Coarse','Extra coarse'];let pha='',thoi='';
+function tinh(){const g=+$('#xay').value,dich=pha==='French press'?6:4,l=g-dich,d=Math.max(.12,Math.min(.88,.5-l*.19));$('#vi').innerHTML=vi(d);$('#xay').setAttribute('aria-valuetext',XAY[g]);
+ if(!pha)return;thoi=pha==='French press'?'4 minutes':'3 minutes';$('#kq').innerHTML=(l===0?'Sweet and round.':l<0?(l<-1?'Bitter. Go coarser.':'A little bitter. One step coarser.'):(l>1?'Sour. Go finer.':'A little sour. One step finer.'))+`<small>${pha}, ${XAY[g].toLowerCase()} grind, ${thoi}.</small>`}
+T.chon('.b',v=>{pha=v;T.loi('#loi');tinh()});$('#xay').oninput=tinh;tinh();
+$('#go').onclick=()=>{if(!T.loi('#loi',pha?'':'Pick how you brew first.'))return;T.xong('Your brew card',`${$('#kq').firstChild.textContent} ${pha}, ${XAY[+$('#xay').value].toLowerCase()} grind, ${thoi}.`)};
+</script></body></html>

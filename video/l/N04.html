@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>First Rep Club: know every minute of your first gym session</title>
+<style>/* Phần nền chung của 20 trang: chỉ luật dễ đọc, dễ bấm. Kiểu dáng nằm riêng trong từng trang. */
+@font-face{font-family:BVN;src:url(../f/3f4d46.ttf);font-weight:400}
+@font-face{font-family:BVN;src:url(../f/86f2e0.ttf);font-weight:700}
+@font-face{font-family:BVN;src:url(../f/384876.ttf);font-weight:900}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 BVN,system-ui,sans-serif}
+img,svg,canvas{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button,a.cta,.o{min-height:48px;min-width:48px;cursor:pointer}
+a.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:4px solid var(--vien,#1d4ed8);outline-offset:3px}
+.loi{display:none;font-weight:700}.loi.hien{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style><style>
+:root{--n:#17201B;--c:#D7FF3E;--t:#F4F7E8;--vien:#fff}
+body{background:var(--n);color:var(--t)}h1,h2,.so{font-family:Haettenschweiler,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.84}
+.mo{padding:18px 20px 0;overflow:hidden;background:var(--c);color:var(--n);position:relative}.mo h1{font-size:clamp(108px,31vw,300px);margin:10px 0 8px;letter-spacing:-.01em}.mo p{font-weight:700;font-size:18px;max-width:30ch;margin-bottom:18px}.cta,#go{background:var(--n);color:var(--c);border:0;border-radius:99px;font-weight:900;font-size:19px;padding:15px 28px}.ng{width:200px;margin:-30px -20px -60px auto}
+#demo{padding:38px 20px;scroll-margin-top:0}#demo h2{font-size:clamp(60px,17vw,110px)}
+.muc{display:grid;gap:10px;margin:18px 0}.o{background:none;border:3px solid var(--t);border-radius:99px;font-weight:700;font-size:18px;min-height:54px}.o[aria-pressed=true]{background:var(--c);color:var(--n);border-color:var(--c)}
+#kq{font-weight:700;font-size:20px;margin:20px 0 12px;min-height:30px}.dai{list-style:none;padding:0;display:grid;gap:6px}.dai li{display:grid;grid-template-columns:74px 1fr;align-items:center;background:#26332B;border-radius:14px;padding:0 16px 0 0;overflow:hidden}.dai .so{font-size:44px;background:var(--c);color:var(--n);height:100%;display:grid;place-items:center}.dai p{padding:10px 0 10px 14px;line-height:1.35}.dai b{display:block}
+.gio{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.loi{color:#FFB39E;margin-top:12px}#go{background:var(--c);color:var(--n);width:100%;margin-top:18px}
+#xong{background:#2D5BFF;color:#fff;padding:34px 20px}#xong h2{font-size:74px}#xong p{margin-top:8px}#lai{margin-top:14px;border:3px solid #fff;background:none;border-radius:99px;padding:0 24px;font-weight:700}
+.mang{background:var(--t);color:var(--n);padding:34px 20px}.mang h2{font-size:60px}.mang p{margin-top:10px;max-width:50ch}footer{padding:20px;font-size:16px}
+@media(min-width:900px){.mo{padding:26px 6vw 0}.ng{position:absolute;right:7vw;bottom:-70px;width:380px;margin:0}.mo .cta{margin-bottom:60px}#demo{display:grid;grid-template-columns:.8fr 1.2fr;gap:0 5vw;padding:60px 6vw}#demo .phai{grid-column:2;grid-row:1/4}}
+</style></head><body><main><section class="mo"><b>First Rep Club</b><h1>Day one, sorted.</h1><p>A small gym for people who have never been to one. Pick a goal and see your first 45 minutes.</p><a class="cta" href="#demo">Plan my first session</a><div class="ng" id="ng"></div></section>
+<section id="demo"><div><h2>Why are you here?</h2><div class="muc" role="group" aria-label="Goal"><button type="button" class="o m" id="m1" data-v="0">Get stronger</button><button type="button" class="o m" id="m2" data-v="1">Move without aches</button><button type="button" class="o m" id="m3" data-v="2">Have more energy</button></div></div>
+<div class="phai"><div id="kq" aria-live="polite">Pick a goal. Your minutes show up here.</div><ol class="dai" id="dai"></ol></div>
+<div><div class="gio" role="group" aria-label="Time"><button type="button" class="o g" id="g1" data-v="Wednesday at 6 PM">Wed, 6 PM</button><button type="button" class="o g" id="g2" data-v="Sunday at 9 AM">Sun, 9 AM</button></div><p class="loi" id="loi"></p><button type="button" id="go">Plan my first session</button></div></section>
+<section id="xong" hidden></section><section class="mang"><h2>What to bring</h2><p>Water, shoes with flat soles, and clothes you can bend in. A coach stays next to you the whole time. Tell the coach about any injury before you start.</p></section></main><footer>First Rep Club is a fictional gym. Plans and times are sample data, not medical advice. Drawn in code by TJ’s studio.</footer>
+<script>// Dùng chung cho 20 trang mẫu. Mọi thứ chạy trong trang: không fetch, không lưu, không gửi đi đâu.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+  chon(sel,cb){const o=$$(sel);o.forEach(b=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')||'false');b.addEventListener('click',()=>{if(b.disabled)return;o.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v,b)})})},
+  an(){const x=$('#xong');if(x)x.hidden=true},   // đổi lựa chọn hoặc có lỗi thì phiếu cũ không còn đúng
+  loi(id,chu){if(chu)T.an();const e=$(id);e.textContent=chu||'';e.classList.toggle('hien',!!chu);if(chu)e.setAttribute('role','alert');return !chu},
+  // Phiếu xác nhận: luôn nói rõ đây là bản thử, không có gì được gửi.
+  xong(tieude,dong){const x=$('#xong');x.hidden=false;x.innerHTML=`<h2 id="xt" tabindex="-1">${tieude}</h2><p id="xd">${dong}</p><p class="ghi">This is a demo. Nothing was sent, saved or booked.</p><button type="button" id="lai">Start over</button>`;
+    $('#lai').onclick=()=>{location.hash='';location.reload()};$('#xt').focus({preventScroll:true});x.scrollIntoView({block:'center'})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='go'&&b.id!=='lai')T.an()},true);document.addEventListener('input',T.an,true);
+</script><script>// N04: người tập ghép từ khối hình học. tay: 0 buông, 1 nâng tạ qua đầu; vui
+function tap(tay=0,vui=0,lac=0,ao="#2D5BFF"){const y=F_(520,210,tay),k=F_(470,350,tay);return `<svg viewBox="0 0 700 1000" aria-hidden="true"><g stroke-linecap="round" fill="none"><path d="M260 620L230 960M440 620L470 960" stroke="#F4F7E8" stroke-width="84"/><path d="M190 966h84M426 966h84" stroke="#D7FF3E" stroke-width="44"/><path d="M230 400L150 ${k}L190 ${y}M470 400L550 ${k}L510 ${y}" stroke="#E9A27B" stroke-width="58"/></g><rect x="205" y="350" width="290" height="300" rx="60" fill="${ao}"/><rect x="205" y="580" width="290" height="90" rx="30" fill="#2D5BFF"/><rect x="312" y="300" width="76" height="80" fill="#C98360"/>
+<g transform="rotate(${lac} 350 300)"><circle cx="350" cy="206" r="116" fill="#E9A27B"/><path d="M234 200A116 116 0 0 1 466 200Z" fill="#17201B"/><rect x="226" y="172" width="248" height="40" rx="10" fill="#FF5A36"/>${vui?'<path d="M290 236q18-20 36 0M374 236q18-20 36 0" stroke="#17201B" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M306 264q44 50 88 0Z" fill="#17201B"/>':'<circle cx="308" cy="238" r="12" fill="#17201B"/><circle cx="392" cy="238" r="12" fill="#17201B"/><path d="M322 288q28-20 56 0" stroke="#17201B" stroke-width="10" fill="none" stroke-linecap="round"/>'}</g>
+${tay>.02?`<g transform="translate(0 ${y})"><rect x="40" y="-11" width="620" height="22" rx="11" fill="#F4F7E8"/><rect x="60" y="-78" width="44" height="156" rx="14" fill="#FF5A36"/><rect x="596" y="-78" width="44" height="156" rx="14" fill="#FF5A36"/><rect x="112" y="-54" width="30" height="108" rx="10" fill="#2D5BFF"/><rect x="558" y="-54" width="30" height="108" rx="10" fill="#2D5BFF"/></g>`:''}</svg>`}
+const F_=(a,b,x)=>a+(b-a)*x;
+const may=i=>[`<path d="M20 280V20H220V280M20 60H220M120 60V150" /><rect x="70" y="150" width="100" height="70"/>`,`<path d="M20 280L120 40L220 280M60 190H180"/><circle cx="120" cy="40" r="26"/>`,`<rect x="20" y="200" width="200" height="50"/><path d="M190 200V60H110"/>`,`<circle cx="70" cy="210" r="60"/><path d="M70 210L150 90H210M150 90V60"/>`][i%4];
+</script><script>
+$('#ng').innerHTML=tap(1,1,0,'#2D5BFF');const B=[['Get stronger',['Squat to a box','Push a sled','Row a cable'],['No weight, just sit and stand.','Light sled, short push.','Light cable, slow pull.']],['Move without aches',['Hip hinge','Wall slide','Slow step-up'],['No weight, back flat.','Back and arms on the wall.','Low step, hold the rail.']],['Have more energy',['Easy bike','Carry two weights','Step and reach'],['Easy enough to chat.','Light pair, short walk.','Slow, one side at a time.']]];let m=-1,g='';
+T.chon('.m',v=>{m=+v;T.loi('#loi');const x=B[m][1],y=B[m][2],D=[[5,'Say hi','Meet your coach, see the room.'],[8,'Warm up','Walk, bend, breathe.'],[8,x[0],y[0]],[8,x[1],y[1]],[8,x[2],y[2]],[8,'Cool down','Stretch and write down what you did.']];
+ $('#kq').textContent=`${D.reduce((a,d)=>a+d[0],0)} minutes. Three moves. One coach.`;$('#dai').innerHTML=D.map(d=>`<li style="min-height:${40+d[0]*4}px"><span class="so">${d[0]}′</span><p><b>${d[1]}</b>${d[2]}</p></li>`).join('')});
+T.chon('.g',v=>{g=v;T.loi('#loi')});$('#go').onclick=()=>{if(!T.loi('#loi',m<0?'Pick a goal first.':!g?'Pick a time.':''))return;T.xong('Day one is planned.',`${B[m][0]}, ${g}.`)};
+</script></body></html>

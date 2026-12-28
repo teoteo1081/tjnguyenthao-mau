@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blip Words: play first, no rules page</title>
+<style>/* Phần nền chung của 20 trang: chỉ luật dễ đọc, dễ bấm. Kiểu dáng nằm riêng trong từng trang. */
+@font-face{font-family:BVN;src:url(../f/3f4d46.ttf);font-weight:400}
+@font-face{font-family:BVN;src:url(../f/86f2e0.ttf);font-weight:700}
+@font-face{font-family:BVN;src:url(../f/384876.ttf);font-weight:900}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 BVN,system-ui,sans-serif}
+img,svg,canvas{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button,a.cta,.o{min-height:48px;min-width:48px;cursor:pointer}
+a.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:4px solid var(--vien,#1d4ed8);outline-offset:3px}
+.loi{display:none;font-weight:700}.loi.hien{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style><style>
+:root{--tim:#2A0F5E;--hong:#B8006E;--chanh:#C6FF3D;--vien:#B8006E}
+body{background:linear-gradient(180deg,#CDBBFF,#9FE0FF);background-color:#C2C6FF;color:var(--tim);min-height:100vh}
+h1,h2,.tu{font-family:"Bahnschrift","Arial Black",sans-serif;font-weight:700;line-height:1;letter-spacing:-.02em}
+.cs{background:#F3F1FF;border:3px solid var(--tim);border-radius:14px;box-shadow:inset 3px 3px 0 #fff,8px 9px 0 #2a0f5e55;overflow:hidden}
+.th{background:linear-gradient(#7B4DFF,#4A1FC4);background-color:#5a2ed8;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-weight:700}.th i{display:flex;gap:6px}.th i:before,.th i:after{content:"";width:16px;height:16px;border-radius:4px;background:#fff}.th i:after{background:var(--chanh)}
+main{max-width:1080px;margin:auto;padding:16px}
+.mo{padding:20px;display:grid;gap:8px;justify-items:center;text-align:center}.mo h1{font-size:clamp(48px,14vw,96px)}.mo p{max-width:30ch;font-size:18px}.mo .bl{width:190px}
+.cta,#go{background:var(--chanh);color:var(--tim);border:3px solid var(--tim);border-radius:99px;font-weight:900;font-size:21px;padding:12px 34px;box-shadow:inset 0 6px 0 #ffffffb0,0 6px 0 var(--tim)}
+#demo{margin-top:26px;scroll-margin-top:12px}.trong{padding:20px;text-align:center}.diem{display:flex;gap:10px;justify-content:center;margin-bottom:12px}.diem b{width:44px;height:44px;border-radius:50%;border:3px solid var(--tim);display:grid;place-items:center;background:#fff}.diem b.r{background:var(--chanh)}
+.tu{font-size:clamp(52px,15vw,84px);margin:8px 0 4px}.chon{display:grid;gap:12px;margin:18px auto 0;max-width:460px}.o{background:#fff;border:3px solid var(--tim);border-radius:14px;font-weight:700;font-size:20px;min-height:60px;box-shadow:0 5px 0 var(--tim)}.o:disabled{opacity:.45;cursor:default}
+#kq{margin:20px auto 0;background:var(--tim);color:#fff;border-radius:14px;padding:16px;font-weight:700;font-size:20px;max-width:460px;min-height:84px;display:grid;place-items:center}#kq.r{background:var(--chanh);color:var(--tim)}
+.loi{color:#8f0056;margin-top:14px}#go{margin:20px 0 8px;width:100%;max-width:460px}
+#xong{margin-top:26px;padding:26px;text-align:center}#xong h2{font-size:42px;color:var(--hong)}#xong p{margin-top:10px}#lai{margin-top:14px;border:3px solid var(--tim);border-radius:99px;background:#fff;padding:0 24px;font-weight:700}
+.nho{margin-top:26px;padding:20px}.nho p{margin-top:8px}footer{padding:22px 0;font-size:16px}
+@media(min-width:900px){.mo{grid-template-columns:300px 1fr;text-align:left;justify-items:start;padding:36px 50px;column-gap:50px}.mo .bl{width:300px;grid-row:1/4}.hai{display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:start}}
+</style></head><body><main>
+<section class="cs"><div class="th"><span>blip_words</span><i></i></div><div class="mo"><div class="bl" data-h="vui"></div><h1>Play first.</h1><p>A word game for busy people. No rules page. You learn a new English word by guessing it.</p><a class="cta" href="#demo">Save my score</a></div></section>
+<div class="hai"><section class="cs" id="demo"><div class="th"><span>round_one</span><i></i></div><div class="trong"><div class="diem" aria-hidden="true"><b>1</b><b>2</b><b>3</b></div><p>What does it mean?</p><div class="tu" id="tu"></div><div class="chon" id="chon"></div><div id="kq" aria-live="polite">Tap a guess. A wrong guess costs nothing.</div><p class="loi" id="loi"></p><button type="button" id="go">Save my score</button></div></section>
+<section class="cs nho"><h2>How long is a round?</h2><p>Three words. Stop whenever you like. Tomorrow’s round brings back the words you missed.</p></section></div>
+<section id="xong" class="cs" hidden></section>
+<footer>Blip Words is a fictional game. Points are sample data. Drawn in code by TJ’s studio.</footer></main>
+<script>// Dùng chung cho 20 trang mẫu. Mọi thứ chạy trong trang: không fetch, không lưu, không gửi đi đâu.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+  chon(sel,cb){const o=$$(sel);o.forEach(b=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')||'false');b.addEventListener('click',()=>{if(b.disabled)return;o.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v,b)})})},
+  an(){const x=$('#xong');if(x)x.hidden=true},   // đổi lựa chọn hoặc có lỗi thì phiếu cũ không còn đúng
+  loi(id,chu){if(chu)T.an();const e=$(id);e.textContent=chu||'';e.classList.toggle('hien',!!chu);if(chu)e.setAttribute('role','alert');return !chu},
+  // Phiếu xác nhận: luôn nói rõ đây là bản thử, không có gì được gửi.
+  xong(tieude,dong){const x=$('#xong');x.hidden=false;x.innerHTML=`<h2 id="xt" tabindex="-1">${tieude}</h2><p id="xd">${dong}</p><p class="ghi">This is a demo. Nothing was sent, saved or booked.</p><button type="button" id="lai">Start over</button>`;
+    $('#lai').onclick=()=>{location.hash='';location.reload()};$('#xt').focus({preventScroll:true});x.scrollIntoView({block:'center'})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='go'&&b.id!=='lai')T.an()},true);document.addEventListener('input',T.an,true);
+</script><script>// N09: Blip, nhân vật nhựa bóng thời Y2K. mat: 'vui' | 'buon' | 'to'
+let _b=0;
+function blip(mat='vui',m1='#C6FF3D',m2='#5DB800'){const i='grad'+(_b++);return `<svg viewBox="0 0 400 420" aria-hidden="true"><defs><radialGradient id="${i}" cx=".36" cy=".26" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="${m1}"/><stop offset=".78" stop-color="${m2}"/><stop offset="1" stop-color="#1f5200"/></radialGradient><linearGradient id="${i}c" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#9aa4c0"/><stop offset=".55" stop-color="#5b6484"/><stop offset="1" stop-color="#e8ecfa"/></linearGradient></defs>
+<path d="M200 96V44" stroke="url(#${i}c)" stroke-width="13"/><circle cx="200" cy="36" r="24" fill="#FF4FB8"/><circle cx="192" cy="28" r="7" fill="#fff"/><ellipse cx="128" cy="392" rx="42" ry="20" fill="${m2}"/><ellipse cx="272" cy="392" rx="42" ry="20" fill="${m2}"/>
+<path d="M200 90C320 90 356 180 356 262C356 350 290 392 200 392S44 350 44 262C44 180 80 90 200 90Z" fill="url(#${i})"/><ellipse cx="140" cy="146" rx="52" ry="22" fill="#fff" opacity=".8" transform="rotate(-24 140 146)"/>
+<g fill="#1b0b45"><ellipse cx="146" cy="244" rx="${mat==='to'?32:24}" ry="${mat==='to'?38:30}"/><ellipse cx="254" cy="244" rx="${mat==='to'?32:24}" ry="${mat==='to'?38:30}"/></g><g fill="#fff"><circle cx="154" cy="232" r="9"/><circle cx="262" cy="232" r="9"/></g>
+${mat==='buon'?'<path d="M110 216l54-22M290 216l-54-22" stroke="#1b0b45" stroke-width="12" stroke-linecap="round"/><path d="M170 326q30-28 60 0" fill="none" stroke="#1b0b45" stroke-width="12" stroke-linecap="round"/>':mat==='to'?'<ellipse cx="200" cy="318" rx="24" ry="28" fill="#1b0b45"/>':'<path d="M156 298q44 62 88 0Z" fill="#1b0b45"/><path d="M180 324q20 18 40 0z" fill="#FF4FB8"/>'}<g fill="#FF4FB8" opacity=".55"><ellipse cx="96" cy="292" rx="22" ry="13"/><ellipse cx="304" cy="292" rx="22" ry="13"/></g></svg>`}
+const H={vui:()=>blip('vui'),buon:()=>blip('buon'),to:()=>blip('to')};   // mỗi lần chèn một mã màu riêng, tránh mất màu khi hình kia bị ẩn
+document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=H[e.dataset.h]());
+</script><script>
+const V=[['glimmer',['a small, soft light','a loud noise','a long walk'],0],['nibble',['to sleep late','to shout','to eat in tiny bites'],2],['wander',['to fix a shoe','to walk with no plan','to count money'],1]];let i=0;
+function ve(){const [w,c]=V[i];$('#tu').textContent=w;$('#chon').innerHTML=c.map((x,j)=>`<button type="button" class="o" id="p${j}">${x}</button>`).join('');$$('.o').forEach((b,j)=>b.onclick=()=>doan(j))}
+function doan(j){if(i>2)return;const [w,c,d]=V[i];T.loi('#loi');if(j!==d){$('#kq').className='';$('#kq').textContent=`Not “${c[j]}”. Try another one.`;$('#p'+j).disabled=true;return}
+ $$('.diem b')[i].className='r';i++;$('#kq').className='r';if(i<3){$('#kq').textContent=`Yes, “${w}” means ${c[d]}. ${i*10} points. Next word!`;ve();$('#p0').focus({preventScroll:true})}else{$('#kq').textContent='Round done. 30 points, three new words.';$$('.o').forEach((b,k)=>b.disabled=k!==d)}}
+ve();$('#go').onclick=()=>{if(!T.loi('#loi',i<3?`Finish the round first. ${3-i} to go.`:''))return;T.xong('30 points. Nice.','In the full game, your score waits here for tomorrow’s round.')};
+</script></body></html>

@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Due North Books: know which client to call about money</title>
+<style>/* Phần nền chung của 20 trang: chỉ luật dễ đọc, dễ bấm. Kiểu dáng nằm riêng trong từng trang. */
+@font-face{font-family:BVN;src:url(../f/3f4d46.ttf);font-weight:400}
+@font-face{font-family:BVN;src:url(../f/86f2e0.ttf);font-weight:700}
+@font-face{font-family:BVN;src:url(../f/384876.ttf);font-weight:900}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 BVN,system-ui,sans-serif}
+img,svg,canvas{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button,a.cta,.o{min-height:48px;min-width:48px;cursor:pointer}
+a.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:4px solid var(--vien,#1d4ed8);outline-offset:3px}
+.loi{display:none;font-weight:700}.loi.hien{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style><style>
+:root{--n:#2A1E17;--k:#F3E5C6;--d:#A82F19;--x:#36533F;--v:#F2B84B;--vien:#A82F19}
+body{background:#5B3B26;color:var(--n)}h1,h2{font-family:"Courier New",Courier,monospace;font-weight:700;line-height:1;letter-spacing:-.07em}
+main{max-width:1180px;margin:auto;padding:14px}.to{background:var(--k);padding:22px 18px;box-shadow:0 8px 20px #0007;margin-bottom:16px;position:relative}.mo h1{font-size:clamp(46px,7vw,100px);margin:14px 0}.mo p{font-size:19px;max-width:38ch;margin-bottom:18px}.mo .lb{width:150px;margin:0 0 -60px auto}.cta,#go{background:var(--d);color:#fff;border:0;border-radius:3px;font-weight:700;font-size:20px;padding:15px 24px}
+#demo h2{font-size:clamp(34px,4.4vw,60px)}#demo{scroll-margin-top:0}.b{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.o{background:#fff;border:3px solid var(--n);border-radius:3px;font-weight:700;padding:0 4px}.o[aria-pressed=true]{background:var(--n);color:#fff}
+#kq{font-weight:700;font-size:21px;line-height:1.3;min-height:58px;margin-bottom:10px}h3{font-size:18px;margin:14px 0 4px;padding:6px 12px;background:var(--x);color:#fff}h3.s{background:var(--d)}.d{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 12px;border-bottom:2px dashed #2a1e1766;background:#fffaf0;font-variant-numeric:tabular-nums}.d b:last-of-type{text-align:right}.d span{grid-column:1/-1;font-size:16px}
+.loi{color:var(--d);margin-top:12px}#go{margin-top:16px;width:100%}#xong{background:var(--v);padding:26px 20px;margin-bottom:16px}#xong h2{font-size:36px}#xong p{margin-top:8px}#lai{margin-top:12px;border:3px solid var(--n);background:none;border-radius:3px;font-weight:700;padding:0 20px}.sau h2{font-size:32px}.sau p{margin-top:8px;max-width:60ch}footer{padding:14px 20px 26px;color:#fff;font-size:16px;max-width:1180px;margin:auto}
+@media(min-width:900px){.to{padding:44px 60px}.mo{display:grid;grid-template-columns:1fr 330px;gap:0 40px;align-items:center}.mo>*{grid-column:1}.mo .lb{grid-column:2;grid-row:1/5;width:330px;margin:0}.mo .cta{width:max-content}#demo{display:grid;grid-template-columns:.8fr 1.2fr;gap:0 50px}#demo h2{grid-column:1/-1}.ph{grid-column:2;grid-row:2/6}}
+</style></head><body><main><section class="to mo"><b>Due North Books</b><h1>Who do you call first?</h1><p>For small workshops that chase their own invoices. Get a short call list, and a warning before you call an upset client.</p><a class="cta" href="#demo">Build my call list</a><div class="lb" id="lb"></div></section>
+<section class="to" id="demo"><h2>How late is late?</h2><div><div class="b" role="group" aria-label="Days late"><button type="button" class="o" id="n1" data-v="1">Any</button><button type="button" class="o" id="n30" data-v="30">30+ days</button><button type="button" class="o" id="n60" data-v="60">60+ days</button></div></div><div class="ph"><div id="kq" aria-live="polite">Pick a cutoff. Six sample invoices are open.</div><div id="ds"></div></div><div><p class="loi" id="loi"></p><button type="button" id="go">Build my call list</button></div></section><section id="xong" hidden></section>
+<section class="to sau"><h2>Why some names wait</h2><p>If a client has an open complaint, asking for money makes it worse. Sort out the complaint, correct the invoice if needed, then call.</p></section></main><footer>Due North Books is a fictional service. Clients and amounts are sample data. Drawn in code by TJ’s studio.</footer>
+<script>// Dùng chung cho 20 trang mẫu. Mọi thứ chạy trong trang: không fetch, không lưu, không gửi đi đâu.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={
+  chon(sel,cb){const o=$$(sel);o.forEach(b=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')||'false');b.addEventListener('click',()=>{if(b.disabled)return;o.forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v,b)})})},
+  an(){const x=$('#xong');if(x)x.hidden=true},   // đổi lựa chọn hoặc có lỗi thì phiếu cũ không còn đúng
+  loi(id,chu){if(chu)T.an();const e=$(id);e.textContent=chu||'';e.classList.toggle('hien',!!chu);if(chu)e.setAttribute('role','alert');return !chu},
+  // Phiếu xác nhận: luôn nói rõ đây là bản thử, không có gì được gửi.
+  xong(tieude,dong){const x=$('#xong');x.hidden=false;x.innerHTML=`<h2 id="xt" tabindex="-1">${tieude}</h2><p id="xd">${dong}</p><p class="ghi">This is a demo. Nothing was sent, saved or booked.</p><button type="button" id="lai">Start over</button>`;
+    $('#lai').onclick=()=>{location.hash='';location.reload()};$('#xt').focus({preventScroll:true});x.scrollIntoView({block:'center'})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='go'&&b.id!=='lai')T.an()},true);document.addEventListener('input',T.an,true);
+</script><script>// N20: chủ xưởng gọi nhắc tiền, và la bàn có mặt. gian=true: đầu dây kia đang giận
+const chu=(vui=0)=>`<svg viewBox="0 0 700 1000" aria-hidden="true"><path d="M60 1040C70 760 160 660 350 650S630 760 640 1040Z" fill="#4E6B57"/><path d="M230 700V1040H470V700Q350 770 230 700Z" fill="#C98B3C"/><path d="M286 560h128v110q-64 60-128 0Z" fill="#B97C58"/><path d="M190 340C190 170 510 170 510 340V430C510 620 190 620 190 430Z" fill="#E0A67E"/><path d="M186 340C170 180 330 150 400 190C500 190 530 270 512 350C480 270 420 262 350 268C270 262 214 280 186 340Z" fill="#5A4636"/><path d="M190 400q-34-6-28 34t40 34M510 400q34-6 28 34t-40 34" fill="#E0A67E"/>
+${vui?'<path d="M252 392q24-28 48 0M400 392q24-28 48 0" stroke="#2A1E17" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M290 500q60 62 120 0Z" fill="#7A2B1E"/>':'<circle cx="276" cy="392" r="15" fill="#2A1E17"/><circle cx="424" cy="392" r="15" fill="#2A1E17"/><path d="M244 346l56 14M456 346l-56 14" stroke="#2A1E17" stroke-width="13" stroke-linecap="round"/><path d="M300 526q50-40 100 0" stroke="#7A2B1E" stroke-width="14" fill="none" stroke-linecap="round"/>'}<path d="M254 470Q300 430 350 462Q400 430 446 470Q400 500 350 480Q300 500 254 470Z" fill="#5A4636"/>
+<g transform="rotate(${vui?14:-6} 560 430)"><rect x="512" y="300" width="70" height="250" rx="28" fill="#2A1E17"/><circle cx="547" cy="330" r="12" fill="#F2B84B"/></g><path d="M640 880Q690 700 600 540L540 560Q590 720 530 860Z" fill="#4E6B57"/><circle cx="572" cy="540" r="46" fill="#E0A67E"/></svg>`;
+const la_ban=(goc=0,vui=1)=>`<svg viewBox="-260 -260 520 520" aria-hidden="true"><circle r="240" fill="#C98B3C"/><circle r="206" fill="#FFF6E2" stroke="#8A5A1F" stroke-width="10"/>${Array.from({length:24},(_,i)=>`<path d="M0 -190V${i%6?-172:-154}" transform="rotate(${i*15})" stroke="#2A1E17" stroke-width="${i%6?5:10}"/>`).join('')}<g transform="rotate(${goc})"><path d="M0 -168L34 0H-34Z" fill="#C23B22"/><path d="M0 168L34 0H-34Z" fill="#4E6B57"/></g><circle r="66" fill="#F2B84B" stroke="#2A1E17" stroke-width="9"/>${vui?'<path d="M-36 -8q12-16 24 0M12 -8q12-16 24 0" stroke="#2A1E17" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-20 14q20 26 40 0Z" fill="#2A1E17"/>':'<circle cx="-22" cy="-8" r="9" fill="#2A1E17"/><circle cx="22" cy="-8" r="9" fill="#2A1E17"/><circle cy="24" r="10" fill="#2A1E17"/>'}</svg>`;
+// Hóa đơn mẫu: [khách, số tiền, trễ bao nhiêu ngày, đang khiếu nại điều gì]. Trang và phim dùng chung bảng này.
+const HD=[['Alder Cafe',420,12,''],['Birch Gym',1350,47,''],['Cedar Clinic',2600,68,'Two chairs arrived broken'],['Dune Hotel',3900,74,''],['Elm Bakery',310,33,''],['Fern Studio',980,91,'']],TIEN=n=>'$'+n.toLocaleString('en-US');
+</script><script>
+$('#lb').innerHTML=la_ban(28,1);let n=0;
+T.chon('.o',v=>{n=+v;T.loi('#loi');const d=HD.filter(x=>x[2]>=n),g=d.filter(x=>!x[3]).sort((a,b)=>b[1]-a[1]),s=d.filter(x=>x[3]),t=g.reduce((a,x)=>a+x[1],0);
+ $('#kq').textContent=`Call ${g.length} clients about ${TIEN(t)}. Settle ${s.length} ${s.length===1?'complaint':'complaints'} first.`;
+ $('#ds').innerHTML='<h3>Call, biggest first</h3>'+g.map(x=>`<div class="d"><b>${x[0]}</b><b>${TIEN(x[1])}</b><span>${x[2]} days late</span></div>`).join('')+'<h3 class="s">Don’t call yet</h3>'+s.map(x=>`<div class="d"><b>${x[0]}</b><b>${TIEN(x[1])}</b><span>${x[3]}. Fix this first.</span></div>`).join('')});
+$('#go').onclick=()=>{if(!T.loi('#loi',n?'':'Pick a cutoff first.'))return;T.xong('Your list points north.',`We would build it from your open invoices, ${n===1?'any age':n+' days and older'}, with complaints kept apart.`)};
+</script></body></html>
