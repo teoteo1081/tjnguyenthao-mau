@@ -210,5 +210,12 @@ $('tieng').onclick=()=>parent.postMessage({tj:1,tieng:1},'*');parent.postMessage
   const nen = () => { if (g.poster) g.style.background = `#111 url("${g.poster}") center / cover no-repeat`; };
   new MutationObserver(nen).observe(g, { attributeFilter: ['poster'] });
   nen();
+  // Safari iPhone không vẽ lớp video ở vòng phát đầu (khách chỉ thấy ảnh bìa đứng yên). Tua nhẹ sau khi phim bắt đầu thì vẽ đúng.
+  // Đã đo trên iPhone 13 Pro Max, iOS 27.3.1 (31/12/2026). Mỗi nguồn phim tua một lần.
+  let daTua = '';
+  const tua = () => setTimeout(() => { if (g.currentSrc && g.currentSrc !== daTua) { daTua = g.currentSrc; g.currentTime = 0.01; } }, 500);
+  g.addEventListener('playing', tua);
+  g.addEventListener('emptied', () => { daTua = ''; });
+  if (!g.paused && g.readyState > 2) tua();
 })();
 </script></body></html>
