@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Đo phim đầu trang (trang thử)</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000}
+iframe{border:0;width:100%;height:100%;display:block}
+pre{position:fixed;left:0;right:0;top:0;margin:0;padding:4px 6px;background:rgba(0,0,0,.82);color:#7f7;font:10px/1.35 ui-monospace,Menlo,monospace;white-space:pre-wrap;pointer-events:none}
+</style>
+</head>
+<body>
+<iframe id="k" allow="autoplay; clipboard-write; fullscreen" title="Trang khách đang đo"></iframe>
+<pre id="ra">đang mở trang khách...</pre>
+<script>
+// Trang đo: mở đúng trang khách trong khung (cùng tên miền) rồi chỉ ĐỌC trạng thái phim, không sửa gì, không gửi đi đâu.
+const t0 = performance.now(), giay = () => ((performance.now() - t0) / 1000).toFixed(1);
+const nk = [], thay = new WeakSet();
+const ghi = (s) => nk.push(giay() + ' ' + s);
+document.getElementById('k').src = '../../tjnguyenthao/chon-mau.html?do=' + Date.now();
+let phim = null, khung = 0;
+const cacKhung = (w, ra = []) => { ra.push(w); for (let i = 0; i < w.frames.length; i++) { try { w.frames[i].document; cacKhung(w.frames[i], ra); } catch (e) {} } return ra; };
+function gan(w) {
+  if (thay.has(w.document)) return;
+  thay.add(w.document);
+  w.document.addEventListener('pointerdown', (e) => ghi('CHẠM ' + (e.target.id || e.target.tagName)), true);
+  w.document.addEventListener('play', (e) => { if (e.target.tagName === 'AUDIO' || !e.target.muted) ghi('CÓ TIẾNG ' + e.target.tagName); }, true);
+}
+function theoDoi(v, w) {
+  phim = v; khung = 0;
+  ghi('thấy phim rs=' + v.readyState + ' ct=' + v.currentTime.toFixed(1));
+  ['loadedmetadata', 'canplay', 'playing', 'waiting', 'stalled', 'pause', 'error'].forEach((n) => v.addEventListener(n, () => ghi(n + ' rs=' + v.readyState + ' ct=' + v.currentTime.toFixed(1))));
+  if (v.requestVideoFrameCallback) {
+    const dem = () => { if (!khung) ghi('KHUNG HÌNH ĐẦU ct=' + v.currentTime.toFixed(1)); khung++; v.requestVideoFrameCallback(dem); };
+    v.requestVideoFrameCallback(dem);
+  }
+}
+setInterval(() => {
+  let video = 0, chay = 0;
+  for (const w of cacKhung(window.frames[0])) {
+    let d; try { d = w.document; } catch (e) { continue; }
+    gan(w);
+    d.querySelectorAll('video').forEach((x) => { video++; if (!x.paused) chay++; });
+    const v = d.getElementById('gt');
+    if (v && v !== phim) theoDoi(v, w);
+  }
+  let dong = 'chưa thấy phim';
+  if (phim) {
+    const b = phim.buffered, het = b.length ? b.end(b.length - 1).toFixed(1) : '0';
+    dong = 'ct=' + phim.currentTime.toFixed(1) + ' rs=' + phim.readyState + ' ns=' + phim.networkState + ' dừng=' + (phim.paused ? 1 : 0) + ' đãtải=' + het + ' khung=' + khung + ' ' + (phim.currentSrc || '').split('/').pop();
+  }
+  document.getElementById('ra').textContent = 'giây ' + giay() + ' | video ' + chay + '/' + video + ' chạy\n' + dong + '\n' + nk.slice(-9).join('\n');
+}, 500);
+</script>
+</body>
+</html>
