@@ -189,4 +189,18 @@ let xc=false;new MutationObserver(()=>{const c=!!document.querySelector('.xemto'
 $('tieng').onclick=()=>parent.postMessage({tj:1,tieng:1},'*');parent.postMessage({tj:1,san:1},'*')}
 
 {const q=/^#xem-([MN]\d\d)$/.exec(location.hash),d=q&&D.find(x=>x[0]===q[1]);if(d)setTimeout(()=>moPhim(d),500)}
-}</script></body></html>
+}</script><script>
+// Điện thoại: phủ ảnh bìa lên phim đầu trang cho tới khi phim thật sự chạy (Safari vẽ khung đen trong lúc tải).
+(() => {
+  const g = document.getElementById('gt');
+  if (!g || !matchMedia('(max-width: 820px)').matches) return;
+  const h = new Image(); h.alt = ''; h.setAttribute('aria-hidden', 'true');
+  const dat = () => {
+    if (!g.poster) return;
+    h.src = g.poster;
+    h.style.cssText = `position:absolute;left:${g.offsetLeft}px;top:${g.offsetTop}px;width:${g.offsetWidth}px;height:${g.offsetHeight}px;object-fit:cover;border-radius:${getComputedStyle(g).borderRadius};pointer-events:none;z-index:1`;
+    if (!h.isConnected) g.after(h);
+  };
+  const xem = setInterval(() => { dat(); if (g.currentTime > 0.3) { clearInterval(xem); h.remove(); } }, 200);
+})();
+</script></body></html>
