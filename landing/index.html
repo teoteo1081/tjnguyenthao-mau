@@ -55,7 +55,38 @@ body:not([data-tab=phim]):not(.luoi) #xem{position:relative;overflow:hidden}body
 body:not([data-tab=phim]):not(.luoi) #phim{display:flex!important;position:absolute!important;right:0!important;top:0;bottom:0!important;left:250px;width:auto!important;height:100%!important;padding:0!important;background:none!important;justify-content:center!important;pointer-events:auto!important}body:not([data-tab=phim]) #phim::before,body:not([data-tab=phim]) #ten{display:none}body:not([data-tab=phim]):not(.luoi) #phim video{width:min(100cqw,100cqh*9/16)!important}}
 #tapnhan{display:flex;align-items:center;gap:8px;min-height:40px;margin:0;font-size:13px;color:#fff;cursor:pointer;pointer-events:auto;background:#0009;border-radius:999px;padding:4px 14px}#tap{width:18px;height:18px;accent-color:var(--a)}
 @media(max-width:600px){body:not([data-tab=phim]) #phim{flex-direction:column}body:not([data-tab=phim]):not(.luoi) #phim video{width:min(100cqw,(100cqh - 56px)*9/16)!important}#tapnhan{font-size:12px;padding:4px 8px}}
-#ngu,#t-ca,#tab [data-tab=ca]{display:none!important}#tab{grid-template-columns:repeat(3,1fr)!important}@media(min-width:601px) and (max-width:1099px){body[data-tab=kieu]:not(.luoi) #khung{width:calc(66% - 16px)!important}}</style></head><body data-tab="kieu">
+#ngu,#t-ca,#tab [data-tab=ca]{display:none!important}#tab{grid-template-columns:repeat(3,1fr)!important}@media(min-width:601px) and (max-width:1099px){body[data-tab=kieu]:not(.luoi) #khung{width:calc(66% - 16px)!important}}
+/* Điện thoại: trang mẫu chiếm cả màn hình; Mẫu, Gu, Phim là tấm trượt từ dưới lên. Máy tính không đụng. */
+#dt-thanh, #dt-dong, #dt-chao { display: none; }
+@media (max-width: 820px) {
+  :root { --thanh: calc(64px + env(safe-area-inset-bottom)); }
+  body header { display: none; }
+  html body[data-tab] #giua { display: block; position: fixed; inset: 0 0 var(--thanh) 0; padding: 0; }
+  html body[data-tab] #giua #xem { display: block; position: static; height: 100%; overflow: visible; }
+  html body[data-tab] #giua #khung { position: static !important; width: 100% !important; height: 100% !important; transform: none !important; border: 0; border-radius: 0; }
+  html body[data-tab] #trai, html body[data-tab] #phai, html body[data-tab] #giua #phim { display: block !important; position: fixed !important; left: 0 !important; right: 0 !important; top: auto !important; bottom: var(--thanh) !important; width: auto !important; height: 58vh !important; height: 58dvh !important; box-sizing: border-box; overflow-y: auto !important; padding: 56px 12px 12px !important; z-index: 6; background: var(--c) !important; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px #0008; translate: 0 130%; visibility: hidden; pointer-events: auto !important; transition: translate .22s, visibility .22s; }
+  html body[data-tab] #giua #phim { display: flex !important; flex-direction: column; align-items: center; justify-content: center !important; height: 76vh !important; height: 76dvh !important; }
+  html body[data-tab] #giua #phim::before { display: none; }
+  html body[data-tab] #giua #phim #ten { display: block; }
+  html body[data-tab] #giua #phim video { width: min(100cqw - 24px, (100cqh - 110px) * 9 / 16) !important; }
+  html body.tam-mau[data-tab] #phai, html body.tam-gu[data-tab] #trai, html body.tam-phim[data-tab] #giua #phim { translate: 0 0; visibility: visible; }
+  html body[data-tab] #t-tron { display: block; }
+  html body[data-tab] #t-ca, html body #tab { display: none !important; }
+  #phai #bo { width: 100%; max-width: none; margin-bottom: 8px; }
+  #dt-thanh { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; position: fixed; left: 0; right: 0; bottom: 0; height: var(--thanh); box-sizing: border-box; padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); background: var(--c); border-top: 1px solid var(--v); z-index: 7; }
+  #dt-thanh button { min-width: 0; min-height: 48px; padding: 2px; font-size: 12.5px; line-height: 1.25; }
+  #dt-thanh #copy i { display: none; }
+  #dt-thanh button[aria-expanded=true] { background: var(--t); color: var(--n); }
+  body.tam-mau #dt-dong, body.tam-gu #dt-dong, body.tam-phim #dt-dong { display: block; position: fixed; right: 8px; bottom: calc(var(--thanh) + 58vh - 50px); bottom: calc(var(--thanh) + 58dvh - 50px); z-index: 8; min-width: 44px; min-height: 44px; border-radius: 999px; background: var(--a); color: #fff; font-size: 22px; }
+  body.tam-phim #dt-dong { bottom: calc(var(--thanh) + 76vh - 50px); bottom: calc(var(--thanh) + 76dvh - 50px); }
+  #dt-chao { display: flex; gap: 8px; align-items: center; position: fixed; left: 0; right: 0; top: 0; height: 64px; box-sizing: border-box; padding: 8px 8px 8px 14px; background: var(--c); color: var(--t); border-bottom: 1px solid var(--v); z-index: 5; }
+  #dt-chao p { flex: 1; margin: 0; font-size: 13.5px; line-height: 1.35; text-wrap: balance; }
+  #dt-chao button { min-width: 44px; min-height: 44px; }
+  html body.co-chao[data-tab] #giua { top: 64px; }
+  #bao { bottom: calc(var(--thanh) + 12px); }
+}
+@media (prefers-reduced-motion: reduce) { html body #trai, html body #phai, html body #phim { transition: none !important; } }
+</style></head><body data-tab="kieu">
 <header><h1><span>Tuỳ chỉnh website của bạn</span><small>80 mẫu · mỗi mẫu 1 phim + 1 landing page · 50 kiểu</small><small class="dai">Chọn mẫu bên phải, chỉnh bên trái, ưng thì bấm Copy bản phối.</small></h1><div id="ngu" role="group" aria-label="Language"><button data-n="vi" lang="vi">VN</button><button data-n="en" lang="en">EN</button><button data-n="es" lang="es">ES</button><button data-n="zh" lang="zh">中文</button></div>
 <button id="truoc" aria-label="Bộ trước">‹</button><select id="bo" aria-label="Chọn bộ"></select><button id="sau" aria-label="Bộ sau">›</button>
 <button class="chinh" id="copy"><i>3</i> <span>Copy bản phối</span></button><button id="xl" aria-pressed="false">Lưới 80 bộ</button><button id="dt" aria-pressed="false">Kiểu điện thoại</button><button id="nhacnut" aria-pressed="false">Bật nhạc</button></header>
@@ -90,6 +121,7 @@ const KHO='tjphoi80c';
 const hop=(id,o)=>o&&Number.isInteger(o.k)&&K[o.k]&&Object.keys(o).every(m=>m==='k'||chon[m]?.some(c=>String(c[0])===String(o[m])));
 try{const l=JSON.parse(localStorage.getItem(KHO));if(l&&MAU.every(d=>hop(d[0],l.P[d[0]]))){P=l.P;dang=P[l.dang]?l.dang:dang}}catch{}
 if(P[QS.get('mau')]){dang=QS.get('mau');DO.tuDong=false}
+else if(matchMedia('(max-width: 820px)').matches&&!localStorage.getItem(KHO))dang='MX11';
 const luu=()=>{try{localStorage.setItem(KHO,JSON.stringify({P,dang}))}catch{}};
 // món riêng thắng kiểu; không có món riêng thì theo kiểu
 const gia=(id,m)=>{const o=P[id],k=K[o.k];return o[m]??(m==='mau'||m==='chu'?k.i:k[m])};
@@ -180,4 +212,45 @@ for(const k in CO){const c=CO[k],el=$(c.keo),dat=w=>{TH[k]={w:Math.round(Math.ma
  el.ondblclick=e=>{if(e.target!==el)return;delete TH[k];giu()};
  el.onkeydown=e=>{const b={ArrowLeft:-20,ArrowRight:20}[e.key];if(b&&e.target===el){e.preventDefault();dat(rong(k)+b*c.dau);giu()}}}
 addEventListener('resize',veCot);veCot();
+</script><script>
+// Thanh dưới đáy trên điện thoại. Copy, Nhạc và ô chọn bộ là chính các nút cũ được dời chỗ, nên GA4 đo như trước.
+(() => {
+  const $ = (i) => document.getElementById(i), hep = matchMedia('(max-width: 820px)');
+  const thanh = document.createElement('div'); thanh.id = 'dt-thanh';
+  const dong = document.createElement('button'); dong.id = 'dt-dong'; dong.type = 'button'; dong.textContent = '×'; dong.setAttribute('aria-label', 'Đóng');
+  const v = $('pc'), nut = {};
+  let mo = '';
+  // một dòng giới thiệu bằng tiếng của khách (chữ trong trang mẫu là tiếng Anh); bấm × hoặc dùng thanh dưới thì tắt
+  const chao = document.createElement('div'); chao.id = 'dt-chao';
+  const loi = document.createElement('p'), tat = document.createElement('button'); tat.type = 'button'; tat.textContent = '×'; tat.setAttribute('aria-label', 'Đóng');
+  loi.dataset.khongDich = ''; chao.append(loi, tat);
+  const boChao = () => { chao.remove(); document.body.classList.remove('co-chao'); };
+  tat.onclick = boChao;
+  const dat = (k) => {
+    mo = k; if (k) boChao();
+    for (const t in nut) { document.body.classList.toggle('tam-' + t, t === k); nut[t].setAttribute('aria-expanded', t === k); }
+    // phim chỉ chạy khi tấm Phim đang mở, để trang mẫu không tự nhảy sang bộ khác
+    if (hep.matches) { if (k === 'phim') phat(); else v.pause(); }
+  };
+  const MAUTEN = { vi: 'Mẫu', en: 'Sample', es: 'Muestra', zh: '样板' }[ngu] || 'Mẫu', GU = T('Gu');
+  const CHAO = { vi: `Trang mẫu, chữ bằng tiếng\u00a0Anh. Bấm ${MAUTEN} để chọn ngành, ${GU} để đổi\u00a0màu.`, en: `A sample page. Tap ${MAUTEN} to pick a trade, ${GU} to change\u00a0colours.`, es: `Página de muestra. Toca ${MAUTEN} para elegir sector, ${GU} para cambiar\u00a0colores.`, zh: `这是样板页面。点“${MAUTEN}”选行业，点“${GU}”换配色。` };
+  for (const [k, ten] of [['mau', 'Mẫu'], ['gu', 'Gu'], ['phim', 'Phim']]) {
+    const n = nut[k] = document.createElement('button'); n.type = 'button'; n.textContent = ten === 'Mẫu' ? MAUTEN : ten; n.setAttribute('aria-expanded', 'false');
+    n.onclick = () => dat(mo === k ? '' : k);
+    thanh.append(n);
+  }
+  dong.onclick = () => dat('');
+  document.body.append(thanh, dong, chao);
+  document.body.classList.add('co-chao');
+  loi.textContent = CHAO[ngu] || CHAO.vi;
+  v.addEventListener('play', () => { if (hep.matches && mo !== 'phim') v.pause(); });
+  const cu = [$('nhacnut'), $('copy'), $('bo')].map((n) => { const m = document.createComment(''); n.before(m); return [n, m]; });
+  const xep = () => {
+    if (hep.matches) { thanh.append(cu[0][0], cu[1][0]); $('phai').prepend(cu[2][0]); v.autoplay = false; v.pause(); }
+    else { for (const [n, m] of cu) m.after(n); dat(''); v.autoplay = true; phat(); }
+  };
+  hep.addEventListener('change', xep);
+  if (hep.matches) xep();
+  dich();
+})();
 </script></body></html>
