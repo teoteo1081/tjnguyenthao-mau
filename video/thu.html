@@ -2,7 +2,7 @@
 // Mở lẻ (không nằm trong portfolio) thì đưa về portfolio, để khách thấy đủ trang và GA4 đếm được. ?rieng=1 để TJ xem riêng.
 const QS=new URLSearchParams(location.search);
 document.documentElement.dataset.ban='video';window.NGU=/^(vi|en|es|zh)$/.test(QS.get('ngu'))?QS.get('ngu'):'vi';document.documentElement.lang=NGU;
-</script><script src="../do.js"></script><script src="chu.js"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"><style>
+</script><script src="../do.js"></script><script src="chu.js"></script><meta name="color-scheme" content="only light"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"><style>
 :root{--n:#ecebe7;--g:#fbfaf7;--m:#1d1c22;--p:#5d5b66;--v:#d5d2ca;--a:#1f5f4a;color-scheme:light}*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:400 16px/1.45 "Be Vietnam Pro",sans-serif;color:var(--m);background:var(--n);display:grid;grid-template:auto 1fr/var(--cl,400px) minmax(0,1fr) var(--cr,232px);overflow:hidden}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--v);background:#fff;border-radius:10px;padding:9px 14px;min-height:44px}button:hover{border-color:var(--m)}:focus-visible{outline:3px solid #7fb7a3;outline-offset:2px}.chinh{background:var(--a);color:#fff;border-color:var(--a);font-weight:600}
 .dau{grid-column:1/4;display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--g);border-bottom:1px solid var(--v)}h1{font-size:20px;margin:0;font-weight:700}.dau p{margin:0;color:var(--p);font-size:15px;flex:1}.dau button[aria-pressed=true]{background:var(--m);color:#fff}
@@ -28,7 +28,7 @@ label{display:grid;gap:4px;font-size:15px;color:var(--p)}input,textarea{border:1
   .dau { display: none; }
   .xem { position: fixed; inset: 0 0 var(--thanh) 0; }
   .khung { box-shadow: none; }
-  body .ben, body .ray { display: grid; position: fixed; left: 0; right: 0; bottom: var(--thanh); width: auto; height: 52vh; height: 52dvh; z-index: 6; background: var(--g); border: 0; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px #0004; translate: 0 130%; visibility: hidden; transition: translate .22s, visibility .22s; }
+  body .ben, body .ray { display: grid; position: fixed; left: 0; right: 0; bottom: var(--thanh); width: auto; height: 58vh; height: 58dvh; box-sizing: border-box; padding-top: 52px; z-index: 6; background: var(--g); border: 0; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px #0004; translate: 0 130%; visibility: hidden; transition: translate .22s, visibility .22s; }
   body.tam-ben .ben, body.tam-ray .ray { translate: 0 0; visibility: visible; }
   body .ben { display: flex; flex-direction: column; }
   body .ben #mon { flex: 1; min-height: 0; overflow-y: auto; }
@@ -42,8 +42,10 @@ label{display:grid;gap:4px;font-size:15px;color:var(--p)}input,textarea{border:1
   #dt-thanh { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.35fr); gap: 4px; position: fixed; left: 0; right: 0; bottom: 0; height: var(--thanh); box-sizing: border-box; padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); background: var(--g); border-top: 1px solid var(--v); z-index: 7; }
   #dt-thanh button { min-width: 0; min-height: 48px; padding: 2px; font-size: 12.5px; line-height: 1.25; }
   @media (max-width: 359px) { #dt-thanh button { font-size: 11px; } #dt-thanh #copy { padding: 0; font-size: 10.5px; } }
-  #dt-thanh button[aria-expanded=true] { background: var(--m); color: #fff; }
-  body.tam-ben #dt-dong, body.tam-ray #dt-dong { display: block; position: fixed; right: 10px; bottom: calc(var(--thanh) + 52vh + 8px); bottom: calc(var(--thanh) + 52dvh + 8px); z-index: 7; min-width: 44px; min-height: 44px; border-radius: 999px; background: var(--m); color: #fff; font-size: 22px; }
+  #dt-thanh button[aria-expanded=true] { background: #d5efe3; color: #10231c; border: 2px solid #1f7a5c; font-weight: 700; }
+  /* Màu và Nhạc đã có nút riêng dưới đáy, không lặp lại trong tấm Thêm */
+  body .ben #the [data-t=mau], body .ben #the [data-t=nhac] { display: none; }
+  body.tam-ben #dt-dong, body.tam-ray #dt-dong { display: block; position: fixed; right: 8px; bottom: calc(var(--thanh) + 58vh - 48px); bottom: calc(var(--thanh) + 58dvh - 48px); z-index: 7; min-width: 44px; min-height: 44px; border-radius: 999px; background: var(--m); color: #fff; font-size: 22px; }
   #tin { bottom: calc(var(--thanh) + 12px); }
 }
 @media (prefers-reduced-motion: reduce) { body .ben, body .ray { transition: none; } }
