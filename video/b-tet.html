@@ -215,19 +215,17 @@ $('tieng').onclick=()=>parent.postMessage({tj:1,tieng:1},'*');parent.postMessage
   .dau.dau .gt { display: grid; order: -2 !important; min-height: 0; height: auto; gap: 10px; width: 100%; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .gt.gt > video#gt, .gt.gt > #tieng { grid-area: 1 / 1; }
   .gt.gt > #tieng:not(.nep):not(.nho2) { align-self: end; justify-self: center; margin: 0 0 12px; }
+  .gt.gt > #tieng.nep, .gt.gt > #tieng.nho2 { align-self: end; justify-self: end; margin: 0 calc((100% - var(--phim, 100%)) / 2 + 8px) 8px 0; }
   .gt.gt > video#gt { justify-self: center; width: var(--phim, 100%); }
   .gt.gt > .mini { grid-area: auto; grid-column: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }</style>`);
   // Cỡ phim theo chỗ còn lại thật dưới tiêu đề (mỗi gu có tiêu đề và viền cao thấp khác nhau). 40px là mép chừa lại.
   const co = () => {
     const tren = g.getBoundingClientRect().top + scrollY;
-    g.parentElement.style.setProperty('--phim', `min(100%, ${Math.max(180, Math.round((innerHeight - tren - 40) * 9 / 16))}px)`);
+    g.parentElement.style.setProperty('--phim', `min(100%, ${Math.max(150, Math.round((innerHeight - tren - 40) * 9 / 16))}px)`);
   };
-  const lai = () => requestAnimationFrame(co);
-  new ResizeObserver(lai).observe(document.querySelector('.dau h1'));
-  new MutationObserver(lai).observe(document.documentElement, { attributes: true });
-  addEventListener('resize', lai);
-  document.fonts.ready.then(lai);
+  // Đo lại đều đặn: chữ, gu và khung ưu đãi đổi muộn làm phim tụt xuống mà không có sự kiện nào báo. Cùng trị số thì không đổi gì.
+  co(); setInterval(co, 400);
   if (!matchMedia('(max-width: 820px)').matches) return;
   const nen = () => { if (g.poster) g.style.background = `#111 url("${g.poster}") center / cover no-repeat`; };
   new MutationObserver(nen).observe(g, { attributeFilter: ['poster'] });
